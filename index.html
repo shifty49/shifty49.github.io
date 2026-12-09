@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography</title>
+<style>
+:root{--bg:#f5f3ef;--fg:#16140f;--muted:#6b665c;--line:#d9d4c8;--accent:#b4571f}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0c10;--fg:#f1eee8;--muted:#9a95a3;--line:#27242f;--accent:#e08a4b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.6}
+.wrap{padding:0 5vw 8vh}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;padding:8vh 0 2vh}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);line-height:1.05;margin:0 0 18px}
+.cols{display:flex;margin-top:.7rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.cols a{color:var(--muted);text-decoration:none;padding:0 12px;border-left:1px solid var(--line)}
+.cols a:first-child{border-left:0}.cols a:last-child{padding-right:0}.cols a:hover{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:.85rem;display:inline-block;margin:7vh 0 18px}
+.back:hover{color:var(--accent)}
+.grid{columns:3 260px;column-gap:14px}
+.tile{break-inside:avoid;margin:0 0 14px;cursor:pointer;overflow:hidden;border-radius:4px;background:var(--line)}
+.tile img{display:block;width:100%;height:auto;transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.pager{display:flex;justify-content:space-between;margin-top:6vh;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{color:var(--fg);text-decoration:none}.pager a:hover{color:var(--accent)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#lb.open{display:flex}
+#lbimg{max-width:94vw;max-height:92vh;border-radius:3px}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;padding:16px}
+#lbx{top:0;right:10px}#lbp{left:6px;top:50%}#lbn{right:6px;top:50%}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div id="lb"><button id="lbx" aria-label="Close">×</button><button id="lbp" aria-label="Previous">‹</button><button id="lbn" aria-label="Next">›</button><img id="lbimg" alt=""></div>
+<script>
+var app=document.getElementById("app"),lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
+var site={games:[]},photos=[],L=[],idx=0;
+function getJSON(p){return fetch(p+"?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function grid(list){L=list;return'<div class="grid">'+list.map(function(p,i){return'<figure class="tile" data-i="'+i+'"><img src="'+encodeURI(p.src)+'" loading="lazy" decoding="async" alt=""></figure>'}).join("")+'</div>'}
+function home(){
+app.innerHTML='<div class="hero"><h1>'+site.heading.join("<br>")+'</h1><div class="cols">'+site.games.map(function(g){return'<a href="#'+g.id+'">'+g.short+'</a>'}).join("")+'</div></div>'+grid(photos)}
+function game(g){
+var i=site.games.indexOf(g),n=site.games.length,p=site.games[(i+n-1)%n],x=site.games[(i+1)%n];
+app.innerHTML='<a class="back" href="#home">← Home</a><h1>'+g.name+'</h1>'+grid(photos.filter(function(q){return q.game===g.id}))+
+'<div class="pager"><a href="#'+p.id+'">← '+p.name+'</a><a href="#'+x.id+'">'+x.name+' →</a></div>'}
+function route(){
+var r=(location.hash||"#home").slice(1),g=site.games.filter(function(x){return x.id===r})[0];
+if(g)game(g);else home();window.scrollTo(0,0)}
+function show(){lbimg.src=encodeURI(L[idx].src)}
+function step(d){idx=(idx+d+L.length)%L.length;show()}
+app.onclick=function(e){var t=e.target.closest(".tile");if(!t)return;idx=+t.dataset.i;show();lb.classList.add("open")};
+lb.onclick=function(e){if(e.target===lb)lb.classList.remove("open")};
+document.getElementById("lbx").onclick=function(){lb.classList.remove("open")};
+document.getElementById("lbp").onclick=function(e){e.stopPropagation();step(-1)};
+document.getElementById("lbn").onclick=function(e){e.stopPropagation();step(1)};
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+window.addEventListener("hashchange",function(){lb.classList.remove("open");route()});
+Promise.all([getJSON("site.json"),getJSON("photos.json")]).then(function(a){site=a[0];photos=a[1].photos||[];document.title=site.title;route()})
+.catch(function(){app.textContent="Could not load site.json or photos.json"});
+</script>
+</body>
+</html>

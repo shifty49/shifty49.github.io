@@ -1,0 +1,9 @@
+{
+  "title": "Shifty’s Photography",
+  "heading": ["Shifty’s", "photography"],
+  "games": [
+    { "id": "vrchat", "short": "vrc", "name": "VRChat" },
+    { "id": "ace-combat-8", "short": "ace", "name": "Ace Combat 8" },
+    { "id": "genshin", "short": "genshin", "name": "Genshin Impact" }
+  ]
+}
