@@ -1,6 +1,12 @@
 {
  "photos": [
   {
+   "game": "other-games",
+   "src": "photos/other-games/mxg6cuf60-HIyKh9oaAAAcsWC.jpg",
+   "t": 1796823565.997,
+   "uploaded_t": 1796823565.997
+  },
+  {
    "game": "ace-combat",
    "src": "photos/ace-combat/mxfxim8x0-HighresScreenshot00000.jpg",
    "t": 1796808738.568,
