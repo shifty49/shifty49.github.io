@@ -32,6 +32,11 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);
 #lbimg{max-width:94vw;max-height:92vh;border-radius:3px}
 #lb button{position:absolute;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;padding:16px}
 #lbx{top:0;right:10px}#lbp{left:6px;top:50%}#lbn{right:6px;top:50%}
+/* SF6-inspired staggered entrance. Only visible tiles animate. */
+.reveal-ready .tile.reveal-pending{opacity:0}
+.reveal-ready .tile.reveal-in{animation:tile-enter 540ms cubic-bezier(.19,1,.3,1) both;animation-delay:var(--reveal-delay,0ms)}
+@keyframes tile-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.reveal-ready .tile.reveal-pending,.reveal-ready .tile.reveal-in{opacity:1;animation:none;transform:none}}
 /* Soft interactions; route motion is handled by JavaScript to keep hash navigation intact. */
 .cols a,.back,.pager a{transition:color .2s ease}
 #lb button{transition:opacity .18s ease}
@@ -48,7 +53,36 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);
 var app=document.getElementById("app"),lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
 var site={games:[]},photos=[],L=[],idx=0,layoutFrame=0;
 var motion=window.matchMedia('(prefers-reduced-motion: reduce)'),routeAnimation=null,routeSequence=0,rendered=false;
-var imageSequence=0;
+var imageSequence=0,revealObserver=null,revealGeneration=0;
+function stopReveal(){
+ ++revealGeneration;
+ if(revealObserver){revealObserver.disconnect();revealObserver=null}
+ app.classList.remove('reveal-ready');
+ app.querySelectorAll('.tile').forEach(function(tile){tile.classList.remove('reveal-pending','reveal-in')});
+}
+function startReveal(){
+ stopReveal();
+ if(motion.matches||typeof IntersectionObserver==='undefined')return;
+ var generation=revealGeneration;
+ var tiles=Array.from(app.querySelectorAll('.tile'));
+ if(!tiles.length)return;
+ app.classList.add('reveal-ready');
+ tiles.forEach(function(tile){tile.classList.add('reveal-pending')});
+ function reveal(batch){
+  batch.sort(function(a,b){return Number(a.dataset.i)-Number(b.dataset.i)});
+  batch.forEach(function(tile,i){
+   tile.style.setProperty('--reveal-delay',Math.min(i*65,325)+'ms');
+   tile.classList.remove('reveal-pending');tile.classList.add('reveal-in');
+   revealObserver.unobserve(tile);
+  });
+ }
+ revealObserver=new IntersectionObserver(function(entries){
+  if(generation!==revealGeneration)return;
+  reveal(entries.filter(function(e){return e.isIntersecting&&e.target.classList.contains('reveal-pending')}).map(function(e){return e.target}));
+ },{threshold:0.01});
+ tiles.forEach(function(tile){revealObserver.observe(tile)});
+}
+if(motion.addEventListener)motion.addEventListener('change',function(){if(motion.matches){stopReveal();if(routeAnimation)routeAnimation.cancel();app.getAnimations().forEach(function(a){a.cancel()});}});
 function canAnimate(){return !motion.matches&&typeof app.animate==='function'}
 // Justified rows, in original sorted order, with no incomplete final row.
 var photoRatios=new Map();
@@ -119,18 +153,22 @@ if(g)game(g);else home();if(layoutFrame)cancelAnimationFrame(layoutFrame);layout
 async function route(){
  var sequence=++routeSequence;
  if(routeAnimation){routeAnimation.cancel();routeAnimation=null}
+ stopReveal();
  if(rendered&&canAnimate()){
-  routeAnimation=app.animate([{opacity:1},{opacity:0}],{duration:110,easing:'ease-in',fill:'forwards'});
-  try{await routeAnimation.finished}catch(e){}
+  var out=app.animate([{opacity:1},{opacity:0}],{duration:100,easing:'ease-in',fill:'forwards'});
+  routeAnimation=out;
+  try{await out.finished}catch(e){}
   if(sequence!==routeSequence)return;
-  routeAnimation.cancel();routeAnimation=null;
+  out.cancel();routeAnimation=null;
  }
  if(sequence!==routeSequence)return;
  renderRoute();
  if(canAnimate()){
-  var a=app.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.25,1)'});
-  routeAnimation=a;
-  a.finished.then(function(){if(routeAnimation===a)routeAnimation=null},function(){});
+  // The new heading and navigation lead the photo reveal, rather than fading the whole gallery as one block.
+  app.querySelectorAll('.hero,.back, #app > h1').forEach(function(el){
+   el.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
+  });
+  startReveal();
  }
 }
 function show(){
