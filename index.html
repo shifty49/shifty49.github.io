@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photography</title>
+<title>ShiftyShutter | 写真ギャラリー</title>
 <style>
 :root{--bg:#f5f3ef;--fg:#16140f;--muted:#6b665c;--line:#d9d4c8;--accent:#b4571f}
 @media (prefers-color-scheme:dark){:root{--bg:#0d0c10;--fg:#f1eee8;--muted:#9a95a3;--line:#27242f;--accent:#e08a4b}}
@@ -44,9 +44,41 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);
 @media(prefers-reduced-motion:reduce){
  .tile img,.cols a,.back,.pager a,#lb,#lb.open,#lbimg,#lb button{transition:none!important}
 }
+
+/* Dark minimalist editorial portfolio — Japanese-inspired layout. */
+:root{--bg:#06080d;--bg2:#0b0f15;--panel:#0f141b;--panel2:#121922;--fg:#eef2f7;--muted:#9aa5b4;--line:#1a2230;--accent:#8fb7ff;--navy:#0b1320;--rail:218px;--top:42px;--jp:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif}
+body{font-family:Arial,var(--jp);background:linear-gradient(180deg,#06080d,#090c12 25%,#05070b 100%);color:var(--fg)}
+a:focus-visible,button:focus-visible,.tile:focus-visible,.shot:focus-visible{outline:2px solid #8fb7ff;outline-offset:4px}
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:rgba(8,11,17,.96);border-right:1px solid var(--line);z-index:40;display:flex;flex-direction:column;overflow-y:auto;padding:38px 19px 24px;backdrop-filter:blur(12px)}
+.brand{display:block;text-align:center;text-decoration:none;color:var(--fg);margin-bottom:45px}.brand svg{display:block;width:56px;height:56px;margin:0 auto 15px}.brand strong{display:block;font-size:19px;letter-spacing:-.045em}.brand small{display:block;font-size:11px;letter-spacing:.15em;margin-top:6px;font-family:var(--jp);color:var(--muted)}
+.rail-label{font-size:9px;color:var(--muted);letter-spacing:.22em;margin:0 10px 10px}.rail nav a{position:relative;display:flex;align-items:center;justify-content:space-between;color:var(--fg);text-decoration:none;padding:15px 10px;border-bottom:1px solid var(--line);transition:background .25s,color .25s,border-color .25s}.rail nav a:hover,.rail nav a.active{color:white;background:rgba(143,183,255,.08);border-color:#31405a}.nav-ja{display:block;font-family:var(--jp);font-size:13px;font-weight:600;letter-spacing:.055em;line-height:1.5}.nav-en{display:block;font-size:9px;letter-spacing:.075em;margin-top:3px;opacity:.73}.nav-arrow{font-size:12px;color:var(--muted)}
+.rail-note{margin-top:auto;padding:34px 10px 0;color:var(--muted);font-size:10px;letter-spacing:.09em;line-height:1.9}.rail-note span{color:var(--fg);opacity:.85}
+.topbar{position:sticky;top:0;margin-left:var(--rail);height:var(--top);background:rgba(7,10,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);color:white;display:flex;justify-content:space-between;align-items:center;padding:0 0 0 26px;z-index:30;font-size:10px;letter-spacing:.16em}.topbar a{color:white;text-decoration:none}.mobile-brand{display:none}.top-actions{display:flex;align-items:center;height:100%;gap:25px}.top-actions>a{font-size:10px;letter-spacing:.08em;color:var(--muted)}.top-actions>a:hover{color:white}.menu-toggle{display:flex;align-items:center;gap:10px;height:100%;border:0;background:transparent;color:white;padding:0 20px;cursor:pointer;font-size:10px;letter-spacing:.12em;border-left:1px solid var(--line)}.menu-toggle span{font-size:19px;line-height:1}
+.wrap{margin-left:var(--rail);padding:0;min-height:calc(100vh - var(--top))}
+.content{padding:48px clamp(18px,4vw,64px) 56px;scroll-margin-top:var(--top)}
+.intro{padding-top:36px}.intro-head{max-width:760px;margin-bottom:24px}.intro-eyebrow{font-size:10px;letter-spacing:.26em;color:var(--muted);margin:0 0 16px}.intro h1{font:700 clamp(30px,5.4vw,66px)/1.02 Arial,var(--jp);letter-spacing:-.03em;margin:0 0 14px;color:#fff}.intro-copy{max-width:620px;margin:0;color:var(--muted);font-size:14px;line-height:1.8}.intro-copy span{display:block;color:var(--fg);font-family:var(--jp);font-size:13px;letter-spacing:.14em;margin-bottom:7px}
+.showcase-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:170px;gap:12px}.shot{position:relative;display:block;overflow:hidden;border-radius:18px;background:var(--panel);min-height:160px;text-decoration:none;box-shadow:0 0 0 1px var(--line) inset}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .28s ease}.shot:hover img{transform:scale(1.02);opacity:.94}.shot-main{grid-column:span 2;grid-row:span 2;min-height:352px}
+.section-title{text-align:left;max-width:760px;margin:0 0 34px}.section-title .eyebrow{font-size:10px;color:var(--accent);letter-spacing:.24em}.section-title h1,.section-title h2{font:700 clamp(22px,2.5vw,34px)/1.2 Arial,var(--jp);letter-spacing:.095em;margin:10px 0 6px;text-transform:uppercase;color:#fff}.section-title .jp{font-family:var(--jp);font-size:13px;letter-spacing:.14em;color:var(--muted);margin:0}.section-title:after{content:"";display:block;width:34px;height:2px;background:var(--accent);margin:18px 0 0}.section-title .sub{font-size:12px;color:var(--muted);margin:18px 0 0;letter-spacing:.045em}
+.category-head{padding:44px clamp(18px,4vw,64px) 34px;background:linear-gradient(180deg,rgba(15,20,27,.97),rgba(10,14,20,.97));border-bottom:1px solid var(--line);position:relative;overflow:hidden}.category-head .crumb{font-size:11px;letter-spacing:.09em;color:var(--muted)}.category-head .crumb a{color:var(--accent);text-decoration:none}.category-head h1{font:700 clamp(28px,4.6vw,54px)/1.1 Arial,var(--jp);letter-spacing:.01em;margin:20px 0 6px;color:#fff}.category-head p{font-size:13px;font-family:var(--jp);letter-spacing:.15em;margin:0;color:var(--muted)}.category-head:after{display:none}.category-head>*{position:relative;z-index:1}
+.grid{--gap:12px}.tile{border-radius:14px;background:var(--panel);box-shadow:0 0 0 1px var(--line) inset}.tile:hover img{opacity:.9}.tile img{transition:opacity .3s ease}.empty{padding:50px 0;text-align:center;color:var(--muted)}
+.collections{background:transparent;padding:12px clamp(18px,4vw,64px) 56px}.collection-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.collection-links a{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));padding:20px 14px;color:var(--fg);text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease;display:flex;flex-direction:column;gap:8px;border-radius:16px}.collection-links a:hover{transform:translateY(-2px);border-color:#33425b;background:linear-gradient(180deg,#121b28,#0e141d)}.collection-links .number{font-size:10px;color:var(--accent);letter-spacing:.12em}.collection-links strong{font-size:14px}.collection-links small{font-size:11px;font-family:var(--jp);color:var(--muted)}
+.pager{display:flex;justify-content:space-between;margin-top:42px;padding-top:20px;border-top:1px solid var(--line)}.pager a{color:var(--fg);text-decoration:none}.pager a:hover{color:var(--accent)}
+.footer{background:#06080d;color:#fff;padding:28px clamp(18px,4vw,64px) 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.08em;border-top:1px solid var(--line)}.footer strong{font-size:15px}.footer a{color:white;text-decoration:none}.footer span{opacity:.75}
+.menu-panel{position:fixed;inset:var(--top) 0 0 var(--rail);z-index:35;overflow:auto;background:linear-gradient(180deg,rgba(7,10,16,.96),rgba(11,17,27,.96));backdrop-filter:blur(16px);color:white;padding:7vh 8%;opacity:0;visibility:hidden;transform:translateY(-9px);transition:opacity .4s,transform .4s,visibility 0s .4s;pointer-events:none}.menu-panel.open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition:opacity .4s,transform .4s,visibility 0s}.menu-panel h2{font-size:12px;letter-spacing:.25em;color:#b8c8e4;margin:0 0 25px}.menu-panel nav{max-width:700px}.menu-panel nav a{display:flex;justify-content:space-between;align-items:center;color:white;text-decoration:none;border-bottom:1px solid #ffffff18;padding:20px 0;transition:padding .2s}.menu-panel nav a:hover{padding-left:12px}.menu-panel .nav-ja{font-size:21px}.menu-panel .nav-en{font-size:12px}.menu-panel .nav-arrow{font-size:18px}
+#lb{z-index:60}
+@media(max-width:1100px){:root{--rail:188px}.rail{padding-left:14px;padding-right:14px}.collection-links{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.shot-main{grid-column:span 2}}
+@media(max-width:760px){:root{--rail:0px;--top:58px}.rail{display:none}.topbar{padding-left:16px}.topbar .desktop-label,.top-actions>a{display:none}.mobile-brand{display:block;font-size:15px;font-weight:bold;letter-spacing:-.03em}.menu-toggle{padding:0 18px}.content{padding-top:34px;padding-bottom:38px}.section-title{margin-bottom:24px}.collections{padding-top:10px;padding-bottom:42px}.grid{--gap:8px}.menu-panel{padding:5vh 7%}.footer{flex-wrap:wrap}.menu-panel .nav-ja{font-size:18px}.showcase-grid{grid-template-columns:1fr 1fr;grid-auto-rows:130px}.shot-main{grid-column:span 2;grid-row:span 2;min-height:260px}}
+@media(max-width:540px){.showcase-grid{grid-template-columns:1fr;grid-auto-rows:180px}.shot-main,.shot{grid-column:auto;grid-row:auto;min-height:180px}.collection-links{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cover>img{animation:none}.menu-panel,.rail nav a,.collection-links a{transition:none!important}}
+
 </style>
 </head>
 <body>
+<aside class="rail" aria-label="Site navigation">
+<a class="brand" href="#home" aria-label="ShiftyShutter home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="4" fill="currentColor"/><circle cx="32" cy="32" r="21" stroke="white" fill="none" stroke-width="1.2"/><path d="M22 13l22 34M42 13L19 47M11 32h42" stroke="white" stroke-width="1.8" fill="none"/><circle cx="32" cy="32" r="9" fill="#08234d" stroke="white" stroke-width="1.2"/></svg><strong>ShiftyShutter</strong><small lang="ja">写真ギャラリー</small></a>
+<p class="rail-label">GALLERY / ギャラリー</p><nav id="railNav"></nav><div class="rail-note" lang="ja">日常と、非日常の風景。<br><span lang="en">A PERSONAL PHOTO ARCHIVE</span></div></aside>
+<header class="topbar"><a class="mobile-brand" href="#home">ShiftyShutter</a><span class="desktop-label">SHIFTYSHUTTER &nbsp; / &nbsp; PHOTOGRAPHY PORTFOLIO</span><div class="top-actions"><a href="#home">HOME</a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuPanel">MENU <span id="menuIcon" aria-hidden="true">☰</span></button></div></header>
+<div class="menu-panel" id="menuPanel" inert><h2>MENU / メニュー</h2><nav id="overlayNav"></nav></div>
 <main class="wrap" id="app"></main>
 <div id="lb"><button id="lbx" aria-label="Close">×</button><button id="lbp" aria-label="Previous">‹</button><button id="lbn" aria-label="Next">›</button><img id="lbimg" alt=""></div>
 <script>
@@ -140,16 +172,25 @@ if(typeof ResizeObserver!=="undefined"){
 function uploadTime(p){return Number(p.uploaded_t)||Number(p.t)||0}
 function newestFirst(a,b){return uploadTime(b)-uploadTime(a)}
 function getJSON(p){return fetch(p+"?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-function grid(list){L=list;return'<div class="grid">'+list.map(function(p,i){return'<figure class="tile" data-i="'+i+'"><img src="'+encodeURI(p.src)+'" loading="lazy" decoding="async" alt=""></figure>'}).join("")+'</div>'}
-function home(){
-app.innerHTML='<div class="hero"><h1>'+site.heading.join("<br>")+'</h1><div class="cols">'+site.games.map(function(g){return'<a href="#'+g.id+'">'+g.short+'</a>'}).join("")+'</div></div>'+grid(photos.slice(0,12))}
-function game(g){
-var i=site.games.indexOf(g),n=site.games.length,p=site.games[(i+n-1)%n],x=site.games[(i+1)%n];
-app.innerHTML='<a class="back" href="#home">← Home</a><h1>'+g.name+'</h1>'+grid(photos.filter(function(q){return q.game===g.id}))+
-'<div class="pager"><a href="#'+p.id+'">← '+p.name+'</a><a href="#'+x.id+'">'+x.name+' →</a></div>'}
-function renderRoute(){
-var r=(location.hash||"#home").slice(1),g=site.games.filter(function(x){return x.id===r})[0];
-if(g)game(g);else home();if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutGrid();window.scrollTo(0,0);rendered=true}
+var labels={home:'ホーム','real-life':'日常の風景',vrchat:'仮想世界','ace-combat':'空の風景','other-games':'ゲームの世界'};
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function jp(g){return labels[g.id]||'写真ギャラリー'}
+function navLink(g){return '<a href="#'+esc(g.id)+'" data-route="'+esc(g.id)+'"><span><span class="nav-ja" lang="ja">'+esc(jp(g))+'</span><span class="nav-en">'+esc(g.name)+'</span></span><span class="nav-arrow" aria-hidden="true">›</span></a>'}
+function navSetup(){var links=[{id:'home',name:'Home'}].concat(site.games).map(navLink).join('');document.getElementById('railNav').innerHTML=links;document.getElementById('overlayNav').innerHTML=links}
+var menu=document.getElementById('menuPanel'),menuToggle=document.getElementById('menuToggle');
+function setMenu(open){menu.classList.toggle('open',open);menu.inert=!open;menuToggle.setAttribute('aria-expanded',String(open));document.getElementById('menuIcon').textContent=open?'×':'☰'}
+menuToggle.onclick=function(){setMenu(!menu.classList.contains('open'))};
+menu.onclick=function(e){if(e.target.closest('a'))setMenu(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);menuToggle.focus()}});
+function activeNav(r){document.querySelectorAll('[data-route]').forEach(function(a){var on=a.dataset.route===r;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function grid(list){L=list;return list.length?'<div class="grid">'+list.map(function(p,i){return'<figure class="tile" data-i="'+i+'" tabindex="0" role="button" aria-label="View photo '+(i+1)+'"><img src="'+esc(encodeURI(p.src))+'" loading="'+(i<6?'eager':'lazy')+'" decoding="async" alt=""></figure>'}).join('')+'</div>':'<p class="empty">No photographs yet. <span lang="ja">写真はまだありません。</span></p>'}
+function titleBlock(eng,ja,sub){return '<div class="section-title"><div class="eyebrow">SHIFTYSHUTTER / GALLERY</div><h2>'+esc(eng)+'</h2><p class="jp" lang="ja">'+esc(ja)+'</p>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'}
+function footer(){return '<footer class="footer"><div><strong>ShiftyShutter</strong><br><span lang="ja">写真で綴る、世界の記録。</span></div><span>PERSONAL PHOTOGRAPHY ARCHIVE</span><a href="#home">HOME ↑</a></footer>'}
+function home(){var recent=photos.slice(0,12),featured=recent.slice(0,5);
+var showcase=featured.length?'<div class="showcase-grid">'+featured.map(function(p,i){return '<a class="shot'+(i===0?' shot-main':'')+'" href="#recent" data-feature-index="'+i+'"><img src="'+esc(encodeURI(p.src))+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async" alt=""></a>'}).join('')+'</div>':'';
+app.innerHTML='<section class="intro content"><div class="intro-head"><p class="intro-eyebrow">SHIFTYSHUTTER / PHOTOGRAPHY PORTFOLIO</p><h1>Minimal frames.<br>Recent moments first.</h1><p class="intro-copy"><span lang="ja">静かな色、瞬間の記録。</span>A dark, minimal gallery that showcases your latest uploads before anything else.</p></div>'+showcase+'</section><section class="content" id="recent">'+titleBlock('Latest photographs','最新の写真','The latest 12 uploads, across all collections.')+grid(recent)+'</section><section class="collections">'+titleBlock('Explore the gallery','写真コレクション','Browse every category.')+'<div class="collection-links">'+site.games.map(function(g,i){return '<a href="#'+esc(g.id)+'"><span class="number">0'+(i+1)+'</span><strong>'+esc(g.name)+' &nbsp;›</strong><small lang="ja">'+esc(jp(g))+'</small></a>'}).join('')+'</div></section>'+footer()}
+function game(g){var i=site.games.indexOf(g),n=site.games.length,p=site.games[(i+n-1)%n],x=site.games[(i+1)%n];app.innerHTML='<header class="category-head"><div class="crumb"><a href="#home">HOME</a> / '+esc(g.name)+'</div><h1>'+esc(g.name)+'</h1><p lang="ja">'+esc(jp(g))+'</p></header><section class="content">'+titleBlock('Photo gallery','写真一覧','Newest uploads first')+grid(photos.filter(function(q){return q.game===g.id}))+'<div class="pager"><a href="#'+esc(p.id)+'">← '+esc(p.name)+'</a><a href="#'+esc(x.id)+'">'+esc(x.name)+' →</a></div></section>'+footer()}
+function renderRoute(){var r=(location.hash||'#home').slice(1),g=site.games.find(function(x){return x.id===r});if(g)game(g);else home();activeNav(g?g.id:'home');setMenu(false);if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutGrid();window.scrollTo(0,0);rendered=true}
 async function route(){
  var sequence=++routeSequence;
  var currentOpacity=Number(getComputedStyle(app).opacity);
@@ -194,14 +235,15 @@ function show(){
 }
 function closeViewer(){++imageSequence;lb.classList.remove('open');lbimg.classList.remove('changing')}
 function step(d){idx=(idx+d+L.length)%L.length;show()}
-app.onclick=function(e){var t=e.target.closest(".tile");if(!t)return;idx=+t.dataset.i;show();lb.classList.add("open")};
+app.onclick=function(e){var feature=e.target.closest("[data-feature-index]");if(feature){e.preventDefault();idx=+feature.dataset.featureIndex;show();lb.classList.add("open");return}if(e.target.closest("[data-scroll]")){e.preventDefault();document.getElementById("recent").scrollIntoView({behavior:motion.matches?"auto":"smooth"});return}var t=e.target.closest(".tile");if(!t)return;idx=+t.dataset.i;show();lb.classList.add("open")};
+app.addEventListener("keydown",function(e){if(e.target.matches(".tile")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
 lb.onclick=function(e){if(e.target===lb)closeViewer()};
 document.getElementById("lbx").onclick=function(){closeViewer()};
 document.getElementById("lbp").onclick=function(e){e.stopPropagation();step(-1)};
 document.getElementById("lbn").onclick=function(e){e.stopPropagation();step(1)};
 document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 window.addEventListener("hashchange",function(){closeViewer();route()});
-Promise.all([getJSON("site.json"),getJSON("photos.json")]).then(function(a){site=a[0];photos=(a[1].photos||[]).slice().sort(newestFirst);document.title=site.title;route()})
+Promise.all([getJSON("site.json"),getJSON("photos.json")]).then(function(a){site=a[0];photos=(a[1].photos||[]).slice().sort(newestFirst);document.title="ShiftyShutter | 写真ギャラリー";navSetup();route()})
 .catch(function(){app.textContent="Could not load site.json or photos.json"});
 </script>
 </body>
