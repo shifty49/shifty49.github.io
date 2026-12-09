@@ -218,7 +218,7 @@ menuToggle.onclick=function(){setMenu(!menu.classList.contains('open'))};
 menu.onclick=function(e){if(e.target.closest('a'))setMenu(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);menuToggle.focus()}});
 function activeNav(r){document.querySelectorAll('[data-route]').forEach(function(a){var on=a.dataset.route===r;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-function grid(list){galleryPhotos=list;L=list;return list.length?'<div class="grid">'+list.map(function(p,i){return'<figure class="tile" data-i="'+i+'" tabindex="0" role="button" aria-label="View photo '+(i+1)+'"><img src="'+esc(encodeURI(p.src))+'" loading="'+(i<6?'eager':'lazy')+'" decoding="async" alt=""></figure>'}).join('')+'</div>':'<p class="empty">No photographs yet. <span lang="ja">写真はまだありません。</span></p>'}
+function grid(list){galleryPhotos=list;L=list;return list.length?'<div class="grid">'+list.map(function(p,i){return'<figure class="tile" data-i="'+i+'" tabindex="0" role="button" aria-label="View photo '+(i+1)+'"><img src="'+esc(encodeURI(p.src))+'" loading="'+(i<6?'eager':'lazy')+'" decoding="async" alt=""></figure>'}).join('')+'</div>':'<p class="empty">No photographs yet.</p>'}
 function footer(){return '<footer class="footer"><strong>ShiftyShutter</strong><a href="#home">HOME ↑</a></footer>'}
 function home(){
  var recent=photos.slice(0,12);
