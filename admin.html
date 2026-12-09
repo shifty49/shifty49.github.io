@@ -111,6 +111,9 @@ if(!r)return say("cst","Type your repository, like username/username.github.io",
 TOK=t;REPO=r;say("cst","Checking…");
 try{await api("");ls("gh_tok",TOK);ls("gh_repo",REPO);say("cst","");view()}catch(e){say("cst",nice(e),1)}};
 $("out").onclick=function(e){e.preventDefault();ls("gh_tok",null);TOK="";$("tok").value="";view()};
+// Sort by website upload time, never by the original image's file date.
+function uploadTime(p){return Number(p.uploaded_t)||Number(p.t)||0}
+function newestFirst(a,b){return uploadTime(b)-uploadTime(a)}
 function prep(f,i){
 var base=Date.now().toString(36)+i+"-"+f.name.replace(/[^\w.\-]+/g,"-");
 if(!$("cmp").checked||!/^image\/(png|jpeg|webp)$/.test(f.type))return Promise.resolve({blob:f,name:base});
@@ -130,20 +133,22 @@ say("st","Connecting…");
 var info=await (await api("")).json(),br=info.default_branch;
 var ref=await (await api("/git/ref/heads/"+br)).json(),parent=ref.object.sha;
 var pc=await (await api("/git/commits/"+parent)).json();
-var tree=[],added=[],now=Math.floor(Date.now()/1000);
+var tree=[],added=[],game=gsel;
 for(var i=0;i<files.length;i++){
 say("st","Uploading "+(i+1)+" of "+files.length+"…");
 var p=await prep(files[i],i),data=await b64(p.blob);
 var bl=await post("/git/blobs",{content:data,encoding:"base64"});
-var path="photos/"+gsel+"/"+p.name;
+var path="photos/"+game+"/"+p.name;
 tree.push({path:path,mode:"100644",type:"blob",sha:bl.sha});
-var fileDate=Math.floor(files[i].lastModified/1000)||now;
- added.push({game:gsel,src:path,t:fileDate,file_t:fileDate,uploaded_t:now});
+added.push({game:game,src:path});
 }
 say("st","Posting…");
-var cur={photos:[]};
-try{var rr=await api("/contents/photos.json?ref="+br,{headers:{"Accept":"application/vnd.github.raw+json"}});cur=JSON.parse(await rr.text())}catch(e){}
-cur.photos=added.concat(cur.photos||[]).sort(function(a,b){return (Number(b.t)||0)-(Number(a.t)||0)});
+var rr=await api("/contents/photos.json?ref="+parent,{headers:{"Accept":"application/vnd.github.raw+json"}});
+var cur=JSON.parse(await rr.text());
+if(!Array.isArray(cur.photos))throw new Error("Invalid photo list; no photos were posted.");
+var now=cur.photos.reduce(function(latest,p){return Math.max(latest,uploadTime(p)+0.001)},Date.now()/1000);
+added.forEach(function(p){p.t=now;p.uploaded_t=now});
+cur.photos=added.concat(cur.photos).sort(newestFirst);
 var mb=await post("/git/blobs",{content:JSON.stringify(cur,null,1),encoding:"utf-8"});
 tree.push({path:"photos.json",mode:"100644",type:"blob",sha:mb.sha});
 var nt=await post("/git/trees",{base_tree:pc.tree.sha,tree:tree});
@@ -166,7 +171,7 @@ say("ds","Loading…");
 try{
 var info=await (await api("")).json();
 var rr=await api("/contents/photos.json?ref="+info.default_branch,{headers:{"Accept":"application/vnd.github.raw+json"}});
-mp=(JSON.parse(await rr.text()).photos)||[];msel={};drawM();say("ds",mp.length?"":"No photos yet.");
+mp=((JSON.parse(await rr.text()).photos)||[]).sort(newestFirst);msel={};drawM();say("ds",mp.length?"":"No photos yet.");
 }catch(e){say("ds",nice(e),1)}}
 function tab(n){$("v1").hidden=n!==1;$("v2").hidden=n!==2;$("t1").className=n===1?"on":"";$("t2").className=n===2?"on":"";if(n===2)loadManage()}
 $("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
@@ -179,7 +184,7 @@ say("ds","Deleting…");
 var info=await (await api("")).json(),br=info.default_branch;
 var ref=await (await api("/git/ref/heads/"+br)).json(),parent=ref.object.sha;
 var pc=await (await api("/git/commits/"+parent)).json();
-var rr=await api("/contents/photos.json?ref="+br,{headers:{"Accept":"application/vnd.github.raw+json"}});
+var rr=await api("/contents/photos.json?ref="+parent,{headers:{"Accept":"application/vnd.github.raw+json"}});
 var cur=JSON.parse(await rr.text());
 cur.photos=(cur.photos||[]).filter(function(p){return rm.indexOf(p.src)<0});
 var mb=await post("/git/blobs",{content:JSON.stringify(cur,null,1),encoding:"utf-8"});
@@ -188,7 +193,7 @@ tree.push({path:"photos.json",mode:"100644",type:"blob",sha:mb.sha});
 var nt=await post("/git/trees",{base_tree:pc.tree.sha,tree:tree});
 var nc=await post("/git/commits",{message:"Delete "+rm.length+" photo(s)",tree:nt.sha,parents:[parent]});
 await post("/git/refs/heads/"+br,{sha:nc.sha},"PATCH");
-mp=cur.photos;msel={};drawM();say("ds","Deleted. Your site updates in about a minute.");
+mp=cur.photos.sort(newestFirst);msel={};drawM();say("ds","Deleted. Your site updates in about a minute.");
 }catch(e){say("ds",nice(e),1);upd()}};
 view();draw();
 </script>
