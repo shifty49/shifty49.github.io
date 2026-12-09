@@ -2,8 +2,9 @@
   "title": "Shifty’s Photography",
   "heading": ["Shifty’s", "photography"],
   "games": [
-    { "id": "vrchat", "short": "vrc", "name": "VRChat" },
-    { "id": "ace-combat-8", "short": "ace", "name": "Ace Combat 8" },
-    { "id": "genshin", "short": "genshin", "name": "Genshin Impact" }
+    { "id": "real-life", "short": "Real Life", "name": "Real Life" },
+    { "id": "vrchat", "short": "VRChat", "name": "VRChat" },
+    { "id": "ace-combat", "short": "Ace Combat", "name": "Ace Combat" },
+    { "id": "other-games", "short": "Other Games", "name": "Other Games" }
   ]
 }

@@ -24,7 +24,18 @@ input[type=password],input[type=text]{width:100%;padding:12px;background:transpa
 .chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:.85rem;color:var(--muted)}
 button{margin-top:18px;padding:13px 34px;background:var(--accent);color:var(--bg);border:0;border-radius:99px;font-weight:600;font-size:.95rem;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
-#st,#cst{margin-top:16px;font-size:.9rem;color:var(--muted);min-height:1.4em}
+.lbl{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pills button{margin:0;padding:8px 16px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400;font-size:.85rem}
+.pills button.on{border-color:var(--accent);color:var(--accent)}
+#mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:14px}
+#mg div{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--line);cursor:pointer;outline:3px solid transparent;outline-offset:-3px}
+#mg div.on{outline-color:#ff7a7a}
+#mg img{width:100%;height:100%;object-fit:cover;display:block}
+#mg div.on img{opacity:.4}
+#mg div.on::after{content:"✓";position:absolute;top:6px;right:9px;color:#fff;font-weight:700}
+#del{background:#d94b4b;color:#fff}
+#st,#cst,#ds{margin-top:16px;font-size:.9rem;color:var(--muted);min-height:1.4em}
 </style>
 </head>
 <body>
@@ -48,12 +59,23 @@ button:disabled{opacity:.4;cursor:default}
 </section>
 
 <section id="post" hidden>
+<div class="pills"><button id="t1" class="on">New post</button><button id="t2">Delete photos</button></div>
+<div id="v1">
 <h1>New post</h1>
+<div class="lbl">Upload game</div><div id="games" class="pills"></div>
 <label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple hidden><span>Drop photos here or tap to choose</span></label>
 <div id="prev"></div>
 <div class="chk"><input type="checkbox" id="cmp" checked><span>Resize very large photos (keeps the site fast)</span></div>
 <button id="go" disabled>Post</button>
 <div id="st"></div>
+</div>
+<div id="v2" hidden>
+<h1>Delete photos</h1>
+<p>Tap the photos you want to remove, then press Delete.</p>
+<div id="mg"></div>
+<button id="del" disabled>Delete</button>
+<div id="ds"></div>
+</div>
 <p style="margin-top:30px"><a href="#" id="out">Sign out on this device</a></p>
 </section>
 </main>
@@ -61,7 +83,7 @@ button:disabled{opacity:.4;cursor:default}
 var $=function(i){return document.getElementById(i)};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
 function inferRepo(){var m=location.hostname.match(/^(.+)\.github\.io$/);if(!m)return"";var p=location.pathname.split("/")[1];return m[1]+"/"+(p&&!/\./.test(p)?p:m[1]+".github.io")}
-var TOK=ls("gh_tok"),REPO=ls("gh_repo")||inferRepo(),sel=[];
+var TOK=ls("gh_tok"),REPO=ls("gh_repo")||inferRepo(),sel=[],gsel="recent";
 function say(id,t,err){$(id).textContent=t;$(id).style.color=err?"#ff7a7a":""}
 function nice(e){var m=e.message||"";
 if(/^401/.test(m))return"The key was not accepted. Make sure you copied all of it.";
@@ -112,9 +134,9 @@ for(var i=0;i<files.length;i++){
 say("st","Uploading "+(i+1)+" of "+files.length+"…");
 var p=await prep(files[i],i),data=await b64(p.blob);
 var bl=await post("/git/blobs",{content:data,encoding:"base64"});
-var path="photos/recent/"+p.name;
+var path="photos/"+gsel+"/"+p.name;
 tree.push({path:path,mode:"100644",type:"blob",sha:bl.sha});
-added.push({game:"recent",src:path,t:now});
+added.push({game:gsel,src:path,t:now});
 }
 say("st","Posting…");
 var cur={photos:[]};
@@ -128,6 +150,44 @@ await post("/git/refs/heads/"+br,{sha:nc.sha},"PATCH");
 sel=[];draw();
 say("st","Posted! It shows on your site in about a minute.");
 }catch(e){say("st",nice(e),1);$("go").disabled=false}};
+function pills(games){var w=$("games");w.innerHTML="";[{id:"recent",name:"Home only"}].concat(games).forEach(function(g){var b=document.createElement("button");b.textContent=g.name;b.className=g.id===gsel?"on":"";b.onclick=function(){gsel=g.id;pills(games)};w.appendChild(b)})}
+fetch("site.json?v="+Date.now()).then(function(r){return r.json()}).then(function(s){pills(s.games)}).catch(function(){pills([])});
+var mp=[],msel={};
+function upd(){var n=Object.keys(msel).length;$("del").disabled=!n;$("del").textContent=n?"Delete "+n+(n>1?" photos":" photo"):"Delete"}
+function drawM(){var g=$("mg");g.innerHTML="";
+mp.forEach(function(p){var d=document.createElement("div"),im=document.createElement("img");
+im.src=encodeURI(p.src);im.loading="lazy";im.alt="";d.className=msel[p.src]?"on":"";
+d.onclick=function(){if(msel[p.src])delete msel[p.src];else msel[p.src]=1;d.className=msel[p.src]?"on":"";upd()};
+d.appendChild(im);g.appendChild(d)});upd()}
+async function loadManage(){
+say("ds","Loading…");
+try{
+var info=await (await api("")).json();
+var rr=await api("/contents/photos.json?ref="+info.default_branch,{headers:{"Accept":"application/vnd.github.raw+json"}});
+mp=(JSON.parse(await rr.text()).photos)||[];msel={};drawM();say("ds",mp.length?"":"No photos yet.");
+}catch(e){say("ds",nice(e),1)}}
+function tab(n){$("v1").hidden=n!==1;$("v2").hidden=n!==2;$("t1").className=n===1?"on":"";$("t2").className=n===2?"on":"";if(n===2)loadManage()}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+$("del").onclick=async function(){
+var rm=Object.keys(msel);if(!rm.length)return;
+if(!confirm("Delete "+rm.length+" photo(s) from your site? This cannot be undone."))return;
+$("del").disabled=true;
+try{
+say("ds","Deleting…");
+var info=await (await api("")).json(),br=info.default_branch;
+var ref=await (await api("/git/ref/heads/"+br)).json(),parent=ref.object.sha;
+var pc=await (await api("/git/commits/"+parent)).json();
+var rr=await api("/contents/photos.json?ref="+br,{headers:{"Accept":"application/vnd.github.raw+json"}});
+var cur=JSON.parse(await rr.text());
+cur.photos=(cur.photos||[]).filter(function(p){return rm.indexOf(p.src)<0});
+var mb=await post("/git/blobs",{content:JSON.stringify(cur,null,1),encoding:"utf-8"});
+var tree=rm.map(function(x){return{path:x,mode:"100644",type:"blob",sha:null}});
+tree.push({path:"photos.json",mode:"100644",type:"blob",sha:mb.sha});
+var nt=await post("/git/trees",{base_tree:pc.tree.sha,tree:tree});
+var nc=await post("/git/commits",{message:"Delete "+rm.length+" photo(s)",tree:nt.sha,parents:[parent]});
+await post("/git/refs/heads/"+br,{sha:nc.sha},"PATCH");
+mp=cur.photos;msel={};drawM();say("ds","Deleted. Your site updates in about a minute.");
+}catch(e){say("ds",nice(e),1);upd()}};
 view();draw();
 </script>
 </body>
