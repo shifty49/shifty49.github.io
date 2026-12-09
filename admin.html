@@ -4,198 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>New post</title>
+<title>ShiftyShutter — Studio</title>
 <style>
-:root{--bg:#f5f3ef;--fg:#16140f;--muted:#6b665c;--line:#d9d4c8;--accent:#b4571f}
-@media (prefers-color-scheme:dark){:root{--bg:#0d0c10;--fg:#f1eee8;--muted:#9a95a3;--line:#27242f;--accent:#e08a4b}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.5;padding:6vh 5vw}
-.box{max-width:560px;margin:0 auto}
-h1{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:18px 0 16px}
-a{color:var(--accent)}.back{color:var(--muted);text-decoration:none;font-size:.85rem}
-p,li{color:var(--muted);font-size:.92rem}ol{padding-left:20px}
-input[type=password],input[type=text]{width:100%;padding:12px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:8px;font-size:.95rem;margin-top:8px}
-.drop{display:flex;align-items:center;justify-content:center;text-align:center;min-height:150px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);cursor:pointer;padding:20px;transition:border-color .2s}
-.drop.over,.drop:hover{border-color:var(--accent);color:var(--accent)}
-#prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:14px}
-#prev div{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--line)}
-#prev img{width:100%;height:100%;object-fit:cover;display:block}
-#prev button{position:absolute;top:4px;right:4px;width:24px;height:24px;margin:0;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:.9rem;line-height:24px}
-.chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:.85rem;color:var(--muted)}
-button{margin-top:18px;padding:13px 34px;background:var(--accent);color:var(--bg);border:0;border-radius:99px;font-weight:600;font-size:.95rem;cursor:pointer}
-button:disabled{opacity:.4;cursor:default}
-.lbl{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.pills button{margin:0;padding:8px 16px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400;font-size:.85rem}
-.pills button.on{border-color:var(--accent);color:var(--accent)}
-#mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:14px}
-#mg div{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--line);cursor:pointer;outline:3px solid transparent;outline-offset:-3px}
-#mg div.on{outline-color:#ff7a7a}
-#mg img{width:100%;height:100%;object-fit:cover;display:block}
-#mg div.on img{opacity:.4}
-#mg div.on::after{content:"✓";position:absolute;top:6px;right:9px;color:#fff;font-weight:700}
-#del{background:#d94b4b;color:#fff}
-#st,#cst,#ds{margin-top:16px;font-size:.9rem;color:var(--muted);min-height:1.4em}
+:root{color-scheme:dark;--bg:#090b10;--rail:#0b0e14;--panel:#10151e;--line:#232c3a;--text:#edf1f7;--muted:#9aa6b8;--accent:#a3c3f5;--danger:#ff9b9b;--rail-width:230px;--header:64px}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Arial,"Yu Gothic",Meiryo,sans-serif}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{cursor:pointer;color:inherit}button:disabled{opacity:.42;cursor:not-allowed}a{color:var(--accent);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-within{outline:2px solid var(--accent);outline-offset:3px}h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-1.4px}h2{font-size:16px;letter-spacing:-.2px}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:700}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}.brand{display:flex;align-items:center;gap:11px;color:var(--text)}.brandmark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #40516b;border-radius:9px;color:var(--accent);background:#141e2d}.brand strong{display:block;font-size:16px;letter-spacing:-.6px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.rail{position:fixed;inset:0 auto 0 0;width:var(--rail-width);background:var(--rail);border-right:1px solid var(--line);padding:28px 18px 20px;display:flex;flex-direction:column;z-index:30}.rail nav{display:grid;gap:6px;margin-top:36px}.rail nav .eyebrow{padding:0 10px 7px}.nav{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:13px 11px;background:none;border:1px solid transparent;border-radius:8px;color:var(--muted)}.nav strong{display:block;font-size:13px;font-weight:600;color:inherit}.nav small{display:block;font-size:10px;margin-top:2px;color:var(--muted)}.nav:hover:not(:disabled),.nav.on{background:#151e2b;border-color:#2a3b52;color:var(--text)}.nav.on .icon{color:var(--accent)}.rail-bottom{margin-top:auto;display:grid;gap:9px}.rail-bottom .btn{justify-content:flex-start}.top{position:sticky;top:0;margin-left:var(--rail-width);height:var(--header);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 30px;background:#090b10ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.repo{min-width:0;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.repo span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dot{width:7px;height:7px;background:#8290a5;border-radius:50%;flex:none}.dot.ready{background:#85c9a4}.main{margin-left:var(--rail-width);padding:34px clamp(18px,3vw,48px) 55px;max-width:1800px}.head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:27px}.head h1{margin:6px 0}.head p{color:var(--muted);font-size:13px}.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:22px}.upload-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:18px;align-items:start}.upload-layout .card h2{margin-bottom:12px}.drop{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;min-height:250px;border:1px dashed #40516a;border-radius:10px;background:repeating-linear-gradient(130deg,#121a261c 0 1px,transparent 1px 9px),#0b1018;cursor:pointer;transition:background .2s,border .2s;text-align:center;padding:20px}.drop.over,.drop:hover{border-color:var(--accent);background-color:#121d2c}.drop .icon{width:34px;height:34px;color:var(--accent)}.drop strong{font-size:16px}.drop span{color:var(--muted);font-size:12px}.drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#121923;color:var(--text);font-size:13px;font-weight:600;padding:10px 14px;white-space:nowrap;transition:background .2s,border .2s}.btn:hover:not(:disabled){background:#1b283a;border-color:#445674}.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1422}.btn.primary:hover:not(:disabled){background:#c3d9fb}.btn.ghost{background:transparent;color:var(--muted)}.btn.danger{color:var(--danger);background:#301c24;border-color:#62343e}.btn.danger:hover:not(:disabled){background:#51262e}.full{width:100%}.section-line{border:0;border-top:1px solid var(--line);margin:20px 0}.pills{display:flex;flex-wrap:wrap;gap:7px}.pill{border:1px solid var(--line);border-radius:7px;background:#0d121a;color:var(--muted);padding:9px 12px;font-size:12px}.pill.on{border-color:#7096c9;color:var(--text);background:#19263a}.settings .pills{display:grid;grid-template-columns:1fr 1fr}.settings .pill{white-space:normal;line-height:1.4;min-height:41px}.lbl{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13px}.check input{accent-color:#a3c3f5;margin-top:4px}.check small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.queue-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.queued{min-width:0;position:relative;border-radius:8px;background:#0b1018;border:1px solid var(--line);overflow:hidden}.queued img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover}.queued .name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px;font-size:11px;color:var(--muted)}.remove{position:absolute;right:5px;top:5px;border:1px solid #ffffff30;background:#090b10d9;width:27px;height:27px;border-radius:6px;display:grid;place-items:center}.empty{border:1px dashed var(--line);padding:28px;text-align:center;border-radius:8px;color:var(--muted);font-size:13px}.publish{display:grid;gap:12px}.status{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.status.error{color:var(--danger)}.status.success{color:#a1d3b4}.meter{height:3px;border-radius:3px;background:var(--line);overflow:hidden}.meter>div{height:100%;width:0;background:var(--accent);transition:width .2s}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar .search{flex:1;min-width:160px}.field,select{border:1px solid var(--line);border-radius:8px;background:#0e141d;color:var(--text);padding:10px 12px;min-width:0;max-width:100%}.search{display:flex;align-items:center;border:1px solid var(--line);background:#0e141d;border-radius:8px;padding:0 11px;gap:8px;color:var(--muted)}.search input{background:transparent;color:var(--text);border:0;padding:11px 0;width:100%;outline:none;min-width:0}.search:focus-within{border-color:var(--accent)}.selection{position:sticky;top:calc(var(--header) + 9px);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:#111721f5;backdrop-filter:blur(12px);border-radius:9px;padding:11px 14px;margin:12px 0 16px}.selection .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.selection strong{font-size:13px}.selection .small{display:block;margin-top:2px}.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px}.photo{position:relative;min-width:0;border:1px solid var(--line);border-radius:9px;background:#0f141c;overflow:hidden}.photo.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.pick{position:relative;width:100%;border:0;background:#080b10;padding:0;display:block}.pick img{width:100%;aspect-ratio:1.4;object-fit:cover;display:block;transition:opacity .2s}.pick:hover img{opacity:.8}.pick.missing{aspect-ratio:1.4;display:grid;place-items:center}.pick.missing img{display:none}.pick.missing:before{content:"Preview unavailable";color:var(--muted);font-size:11px}.photo.selected .pick img{opacity:.65}.tick{position:absolute;top:8px;left:8px;width:21px;height:21px;display:grid;place-items:center;border:1px solid #ffffff90;border-radius:5px;background:#080b10a0;color:transparent;font-size:13px;font-weight:bold}.photo.selected .tick{background:var(--accent);border-color:var(--accent);color:#0b1422}.zoom{position:absolute;right:7px;top:7px;background:#080b10b8;border:1px solid #ffffff40;border-radius:6px;display:grid;place-items:center;width:30px;height:30px}.zoom .icon{width:16px;height:16px}.caption{padding:9px 10px;min-width:0}.caption strong{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.caption span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.manage-status{margin-bottom:8px}.manage-status:empty{display:none}.setup{max-width:630px;margin:12px auto}.setup h1{margin:8px 0 12px}.setup p,.setup li{color:var(--muted);font-size:13px}.setup ol{padding-left:20px;margin:15px 0 24px}.setup li{margin:5px 0}.setup label{display:block;font-size:12px;margin:14px 0 6px}.setup .field{width:100%}.setup .btn{margin-top:16px}.setup .status{margin-top:12px}dialog{color:var(--text);background:#10151e;border:1px solid var(--line);border-radius:12px;padding:18px;max-width:min(94vw,1100px);max-height:94vh}dialog::backdrop{background:#000d}dialog img{max-width:100%;max-height:76vh;display:block;object-fit:contain;margin:10px auto 0}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head strong{overflow-wrap:anywhere;font-size:12px}.view{animation:enter .24s ease both}@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){:root{--rail-width:200px}.upload-layout{grid-template-columns:1fr}.settings .pills{display:flex}.library{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:700px){:root{--rail-width:0px;--header:54px}.rail{position:relative;width:100%;padding:14px 16px 10px;border-right:0;border-bottom:1px solid var(--line)}.rail .brand{margin-bottom:8px}.rail nav{display:flex;margin-top:6px;gap:6px}.rail nav .eyebrow{display:none}.nav{padding:9px;flex:1}.nav small{display:none}.rail-bottom{display:none}.top{padding:0 16px}.main{padding:24px 15px 38px}.head{align-items:flex-start}.head h1{font-size:30px}.head p{font-size:12px}.card{padding:16px}.drop{min-height:200px}.library{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.toolbar .search{flex:1 0 100%}.toolbar select{flex:1;min-width:0}.selection{padding:10px}.selection .actions{gap:5px}.selection .btn{font-size:11px;padding:8px}.mobile-signout{display:inline-flex!important}.top .btn{padding:8px;font-size:11px}.repo{font-size:11px}.queue{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="box">
-<a class="back" href="./">← Back to site</a>
-
-<section id="setup" hidden>
-<h1>Connect once</h1>
-<p>This lets your website post photos for you. Only you will have the key, so only you can upload.</p>
-<ol>
-<li><a id="tl" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Open this GitHub page</a> (log in if asked).</li>
-<li>Token name: <b>photo upload</b>. Pick the longest expiration.</li>
-<li>Repository access: <b>Only select repositories</b>, then choose your site's repository.</li>
-<li>Repository permissions: find <b>Contents</b> and set it to <b>Read and write</b>.</li>
-<li>Click <b>Generate token</b>, copy it, and paste it here:</li>
-</ol>
-<input type="password" id="tok" autocomplete="off" placeholder="github_pat_...">
-<div id="rw" hidden><input type="text" id="repo" placeholder="username/username.github.io"></div>
-<button id="conn">Connect</button>
-<div id="cst"></div>
-</section>
-
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.5 7.8M19.8 7.5h-9M19.8 16.5l-4.5-7.8M12 21l-4.5-7.8M4.2 16.5h9M4.2 7.5l4.5 7.8"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M19 14v5H5V5h5"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H4v16h6m4-13 5 5-5 5m-5-5h10"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol></svg>
+<aside class="rail"><a class="brand" href="./"><span class="brandmark"><svg class="icon"><use href="#i-aperture"/></svg></span><span><strong>ShiftyShutter</strong><small>STUDIO / ADMIN</small></span></a><nav id="nav" hidden aria-label="Studio navigation"><span class="eyebrow">Workspace</span><button class="nav on" id="t1" type="button" aria-pressed="true"><svg class="icon"><use href="#i-upload"/></svg><span><strong>New post</strong><small lang="ja">新規投稿</small></span></button><button class="nav" id="t2" type="button" aria-pressed="false"><svg class="icon"><use href="#i-grid"/></svg><span><strong>Photo library</strong><small lang="ja">写真管理</small></span></button></nav><div class="rail-bottom"><button class="btn ghost" id="out" hidden><svg class="icon"><use href="#i-out"/></svg>Sign out</button></div></aside>
+<header class="top"><div class="repo"><span class="dot" id="repoDot"></span><span id="repoName">GitHub connection</span></div><div style="display:flex;gap:7px"><a class="btn ghost" href="./">View site ↗</a><button class="btn ghost mobile-signout" id="outMobile" style="display:none" hidden>Sign out</button></div></header>
+<main class="main">
+<section id="setup" class="setup card" hidden><div class="eyebrow">Connection / 接続</div><h1>Connect to GitHub</h1><p>Use a fine-grained personal access token for your photography repository. Your key stays in this browser's local storage; it is not written into your website files.</p><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a fine-grained token on GitHub ↗</a></li><li>Select only your photography repository.</li><li>Grant <strong>Contents: Read and write</strong> and choose an expiration.</li></ol><label for="repo">Repository</label><input class="field" type="text" id="repo" placeholder="username/repository" autocapitalize="off" spellcheck="false"><label for="tok">Personal access token</label><input class="field" type="password" id="tok" autocomplete="off" placeholder="github_pat_…"><button class="btn primary" id="conn">Connect repository</button><p class="status" id="cst" role="status"></p></section>
 <section id="post" hidden>
-<div class="pills"><button id="t1" class="on">New post</button><button id="t2">Delete photos</button></div>
-<div id="v1">
-<h1>New post</h1>
-<div class="lbl">Upload game</div><div id="games" class="pills"></div>
-<label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple hidden><span>Drop photos here or tap to choose</span></label>
-<div id="prev"></div>
-<div class="chk"><input type="checkbox" id="cmp" checked><span>Resize very large photos (keeps the site fast)</span></div>
-<button id="go" disabled>Post</button>
-<div id="st"></div>
-</div>
-<div id="v2" hidden>
-<h1>Delete photos</h1>
-<p>Tap the photos you want to remove, then press Delete.</p>
-<div id="mg"></div>
-<button id="del" disabled>Delete</button>
-<div id="ds"></div>
-</div>
-<p style="margin-top:30px"><a href="#" id="out">Sign out on this device</a></p>
-</section>
-</main>
+<div id="v1" class="view"><div class="head"><div><div class="eyebrow">Studio / 01</div><h1>New post</h1><p>Upload photographs to your gallery.</p></div></div><div class="upload-layout"><div class="card"><h2>Photographs</h2><label class="drop" id="drop"><input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,.jpg,.jpeg,.png,.webp,.avif,.gif" multiple><svg class="icon"><use href="#i-upload"/></svg><strong>Drop photos here</strong><span>or click to choose files</span><span>JPG, PNG, WEBP, AVIF, GIF</span></label><div class="queue-head"><h2>Upload queue <span class="muted small" id="queueCount">0 photos</span></h2><button class="btn ghost" id="clearQueue" disabled>Clear</button></div><div id="prev" class="queue"></div><p id="queueEmpty" class="empty">Your selected photos will appear here.</p></div><aside class="card settings"><h2>Post settings</h2><label class="lbl">Collection</label><div id="games" class="pills" aria-label="Choose collection"></div><hr class="section-line"><label class="check"><input type="checkbox" id="cmp" checked><span>Resize very large photos<small>Up to 2560 px for faster loading.</small></span></label><hr class="section-line"><div class="publish"><span id="queueSize" class="muted small">No files selected</span><button class="btn primary full" id="go" disabled><svg class="icon"><use href="#i-upload"/></svg><span id="goLabel">Publish photos</span></button><div id="upMeter" class="meter" hidden><div id="upFill"></div></div><p id="st" role="status" class="status"></p></div></aside></div></div>
+<div id="v2" class="view" hidden><div class="head"><div><div class="eyebrow">Studio / 02</div><h1>Photo library</h1><p id="librarySummary">Manage your published photographs.</p></div><button class="btn" id="refresh">↻ Refresh</button></div><div class="toolbar"><label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search filenames…" aria-label="Search filenames"></label><select id="filter" aria-label="Filter by collection"><option value="">All collections</option></select><select id="sort" aria-label="Sort photos"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div><div class="selection"><div><strong id="selectedCount">0 selected</strong><span class="small muted" id="visibleCount">Select photos to delete.</span></div><div class="actions"><button class="btn ghost" id="selectVisible" disabled>Select visible</button><button class="btn ghost" id="clearSelection" disabled>Clear selection</button><button class="btn danger" id="del" disabled><svg class="icon"><use href="#i-trash"/></svg><span id="deleteLabel">Delete</span></button></div></div><p id="ds" class="status manage-status" role="status"></p><div id="mg" class="library"></div><p id="libraryEmpty" class="empty" hidden>No matching photos.</p></div>
+</section></main>
+<dialog id="previewDialog"><div class="dialog-head"><strong id="previewName"></strong><button class="btn ghost" id="closePreview" aria-label="Close preview">Close ×</button></div><img id="previewImage" alt="Photograph preview"></dialog>
 <script>
-var $=function(i){return document.getElementById(i)};
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
-function inferRepo(){var m=location.hostname.match(/^(.+)\.github\.io$/);if(!m)return"";var p=location.pathname.split("/")[1];return m[1]+"/"+(p&&!/\./.test(p)?p:m[1]+".github.io")}
-var TOK=ls("gh_tok"),REPO=ls("gh_repo")||inferRepo(),sel=[],gsel="";
-function say(id,t,err){$(id).textContent=t;$(id).style.color=err?"#ff7a7a":""}
-function nice(e){var m=e.message||"";
-if(/^401/.test(m))return"The key was not accepted. Make sure you copied all of it.";
-if(/^40[34]/.test(m))return"This key cannot edit that repository. Check the repository name, and that Contents is set to Read and write.";
-return"Something went wrong: "+m}
-function api(path,opt){opt=opt||{};opt.headers=Object.assign({"Authorization":"Bearer "+TOK,"Accept":"application/vnd.github+json"},opt.headers||{});
-return fetch("https://api.github.com/repos/"+REPO+path,opt).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(r.status+" "+t.slice(0,140))});return r})}
-function post(path,body,method){return api(path,{method:method||"POST",body:JSON.stringify(body)}).then(function(r){return r.json()})}
-function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result.split(",")[1])};r.onerror=rej;r.readAsDataURL(blob)})}
-function view(){var ok=TOK&&REPO;$("setup").hidden=!!ok;$("post").hidden=!ok;$("rw").hidden=!!inferRepo();if(!REPO)$("rw").hidden=false}
-function draw(){var p=$("prev");p.innerHTML="";
-sel.forEach(function(f,i){var d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("button");
-im.src=URL.createObjectURL(f);b.textContent="×";b.onclick=function(){sel.splice(i,1);draw()};d.appendChild(im);d.appendChild(b);p.appendChild(d)});
-$("go").disabled=!sel.length;$("go").textContent=sel.length>1?"Post "+sel.length+" photos":"Post"}
-function add(list){[].forEach.call(list,function(f){if(/^image\//.test(f.type))sel.push(f)});draw();say("st","")}
-$("files").onchange=function(){add(this.files);this.value=""};
-var dz=$("drop");
-dz.ondragover=function(e){e.preventDefault();dz.classList.add("over")};
-dz.ondragleave=function(){dz.classList.remove("over")};
-dz.ondrop=function(e){e.preventDefault();dz.classList.remove("over");add(e.dataTransfer.files)};
-$("conn").onclick=async function(){
-var t=$("tok").value.trim(),r=($("repo").value.trim()||REPO);
-if(!t)return say("cst","Paste your key first.",1);
-if(!r)return say("cst","Type your repository, like username/username.github.io",1);
-TOK=t;REPO=r;say("cst","Checking…");
-try{await api("");ls("gh_tok",TOK);ls("gh_repo",REPO);say("cst","");view()}catch(e){say("cst",nice(e),1)}};
-$("out").onclick=function(e){e.preventDefault();ls("gh_tok",null);TOK="";$("tok").value="";view()};
-// Sort by website upload time, never by the original image's file date.
-function uploadTime(p){return Number(p.uploaded_t)||Number(p.t)||0}
-function newestFirst(a,b){return uploadTime(b)-uploadTime(a)}
-function prep(f,i){
-var base=Date.now().toString(36)+i+"-"+f.name.replace(/[^\w.\-]+/g,"-");
-if(!$("cmp").checked||!/^image\/(png|jpeg|webp)$/.test(f.type))return Promise.resolve({blob:f,name:base});
-return createImageBitmap(f).then(function(b){
-var s=Math.min(1,2560/Math.max(b.width,b.height));
-if(s===1&&f.size<1500000)return{blob:f,name:base};
-var c=document.createElement("canvas");c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);
-c.getContext("2d").drawImage(b,0,0,c.width,c.height);
-return new Promise(function(res){c.toBlob(function(bl){res({blob:bl,name:base.replace(/\.[^.]+$/,"")+".jpg"})},"image/jpeg",.92)})
-}).catch(function(){return{blob:f,name:base}})}
-$("go").onclick=async function(){
-var files=sel.slice();if(!files.length)return;
-if(!gsel)return say("st","Choose an upload game first.",1);
-$("go").disabled=true;
-try{
-say("st","Connecting…");
-var info=await (await api("")).json(),br=info.default_branch;
-var ref=await (await api("/git/ref/heads/"+br)).json(),parent=ref.object.sha;
-var pc=await (await api("/git/commits/"+parent)).json();
-var tree=[],added=[],game=gsel;
-for(var i=0;i<files.length;i++){
-say("st","Uploading "+(i+1)+" of "+files.length+"…");
-var p=await prep(files[i],i),data=await b64(p.blob);
-var bl=await post("/git/blobs",{content:data,encoding:"base64"});
-var path="photos/"+game+"/"+p.name;
-tree.push({path:path,mode:"100644",type:"blob",sha:bl.sha});
-added.push({game:game,src:path});
-}
-say("st","Posting…");
-var rr=await api("/contents/photos.json?ref="+parent,{headers:{"Accept":"application/vnd.github.raw+json"}});
-var cur=JSON.parse(await rr.text());
-if(!Array.isArray(cur.photos))throw new Error("Invalid photo list; no photos were posted.");
-var now=cur.photos.reduce(function(latest,p){return Math.max(latest,uploadTime(p)+0.001)},Date.now()/1000);
-added.forEach(function(p){p.t=now;p.uploaded_t=now});
-cur.photos=added.concat(cur.photos).sort(newestFirst);
-var mb=await post("/git/blobs",{content:JSON.stringify(cur,null,1),encoding:"utf-8"});
-tree.push({path:"photos.json",mode:"100644",type:"blob",sha:mb.sha});
-var nt=await post("/git/trees",{base_tree:pc.tree.sha,tree:tree});
-var nc=await post("/git/commits",{message:"New post: "+files.length+" photo(s)",tree:nt.sha,parents:[parent]});
-await post("/git/refs/heads/"+br,{sha:nc.sha},"PATCH");
-sel=[];draw();
-say("st","Posted! It shows on your site in about a minute.");
-}catch(e){say("st",nice(e),1);$("go").disabled=false}};
-function pills(games){var w=$("games");w.innerHTML="";games.forEach(function(g){var b=document.createElement("button");b.textContent=g.name;b.className=g.id===gsel?"on":"";b.onclick=function(){gsel=g.id;pills(games)};w.appendChild(b)})}
-fetch("site.json?v="+Date.now()).then(function(r){return r.json()}).then(function(s){gsel=s.games[0]?s.games[0].id:"";pills(s.games)}).catch(function(){pills([])});
-var mp=[],msel={};
-function upd(){var n=Object.keys(msel).length;$("del").disabled=!n;$("del").textContent=n?"Delete "+n+(n>1?" photos":" photo"):"Delete"}
-function drawM(){var g=$("mg");g.innerHTML="";
-mp.forEach(function(p){var d=document.createElement("div"),im=document.createElement("img");
-im.src=encodeURI(p.src);im.loading="lazy";im.alt="";d.className=msel[p.src]?"on":"";
-d.onclick=function(){if(msel[p.src])delete msel[p.src];else msel[p.src]=1;d.className=msel[p.src]?"on":"";upd()};
-d.appendChild(im);g.appendChild(d)});upd()}
-async function loadManage(){
-say("ds","Loading…");
-try{
-var info=await (await api("")).json();
-var rr=await api("/contents/photos.json?ref="+info.default_branch,{headers:{"Accept":"application/vnd.github.raw+json"}});
-mp=((JSON.parse(await rr.text()).photos)||[]).sort(newestFirst);msel={};drawM();say("ds",mp.length?"":"No photos yet.");
-}catch(e){say("ds",nice(e),1)}}
-function tab(n){$("v1").hidden=n!==1;$("v2").hidden=n!==2;$("t1").className=n===1?"on":"";$("t2").className=n===2?"on":"";if(n===2)loadManage()}
-$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
-$("del").onclick=async function(){
-var rm=Object.keys(msel);if(!rm.length)return;
-if(!confirm("Delete "+rm.length+" photo(s) from your site? This cannot be undone."))return;
-$("del").disabled=true;
-try{
-say("ds","Deleting…");
-var info=await (await api("")).json(),br=info.default_branch;
-var ref=await (await api("/git/ref/heads/"+br)).json(),parent=ref.object.sha;
-var pc=await (await api("/git/commits/"+parent)).json();
-var rr=await api("/contents/photos.json?ref="+parent,{headers:{"Accept":"application/vnd.github.raw+json"}});
-var cur=JSON.parse(await rr.text());
-cur.photos=(cur.photos||[]).filter(function(p){return rm.indexOf(p.src)<0});
-var mb=await post("/git/blobs",{content:JSON.stringify(cur,null,1),encoding:"utf-8"});
-var tree=rm.map(function(x){return{path:x,mode:"100644",type:"blob",sha:null}});
-tree.push({path:"photos.json",mode:"100644",type:"blob",sha:mb.sha});
-var nt=await post("/git/trees",{base_tree:pc.tree.sha,tree:tree});
-var nc=await post("/git/commits",{message:"Delete "+rm.length+" photo(s)",tree:nt.sha,parents:[parent]});
-await post("/git/refs/heads/"+br,{sha:nc.sha},"PATCH");
-mp=cur.photos.sort(newestFirst);msel={};drawM();say("ds","Deleted. Your site updates in about a minute.");
-}catch(e){say("ds",nice(e),1);upd()}};
-view();draw();
+'use strict';
+const $=id=>document.getElementById(id);
+function icon(name){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');s.setAttribute('class','icon');s.setAttribute('aria-hidden','true');u.setAttribute('href','#i-'+name);s.append(u);return s}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){if(v===undefined)return '';throw new Error('Browser storage is unavailable.')}}
+function inferRepo(){const m=location.hostname.match(/^(.+)\.github\.io$/);if(!m)return '';const p=location.pathname.split('/')[1];return m[1]+'/'+(p&&!/\./.test(p)&&p!=='admin'?p:m[1]+'.github.io')}
+let TOK=ls('gh_tok'),REPO=ls('gh_repo')||inferRepo(),games=[],gsel='',queue=[],photos=[],selected=new Set(),visible=[],busy=false,loading=false,loaded=false,viewMode=1,session=0;
+const labels={'real-life':'Real Life',vrchat:'VRChat','ace-combat':'Ace Combat','other-games':'Other Games'};
+function say(id,text,kind=''){$(id).textContent=text;$(id).className='status'+(id==='ds'?' manage-status':'')+(kind?' '+kind:'')}
+function nice(e){const m=e.message||String(e);if(/^401/.test(m))return 'The GitHub token was rejected. Sign out and reconnect.';if(/^40[34]/.test(m))return 'Check the repository and your token’s Contents: Read and write permission.';if(/^4(09|22)/.test(m))return 'The repository changed or rejected this update. Refresh and try again; no forced update was made.';return m}
+function validRepo(r){return /^[\w.-]+\/[\w.-]+$/.test(r)}
+function api(path,opt={}){if(!validRepo(REPO)||!TOK)return Promise.reject(new Error('Connect a GitHub repository first.'));return fetch('https://api.github.com/repos/'+REPO+path,{...opt,headers:{Authorization:'Bearer '+TOK,Accept:'application/vnd.github+json',...(opt.headers||{})},cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,180));return r})}
+function post(path,body,method='POST'){return api(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json())}
+const enc=encodeURIComponent;
+async function branch(){const info=await (await api('')).json();const br=info.default_branch;const ref=await (await api('/git/ref/heads/'+br.split('/').map(enc).join('/'))).json();return {br,parent:ref.object.sha}}
+async function manifest(ref){const r=await api('/contents/photos.json?ref='+enc(ref),{headers:{Accept:'application/vnd.github.raw+json'}});const data=JSON.parse(await r.text());if(!Array.isArray(data.photos))throw new Error('Invalid photo list. No changes made.');return data}
+async function commit(br,parent,tree,cur,message){const pc=await (await api('/git/commits/'+parent)).json();const mb=await post('/git/blobs',{content:JSON.stringify(cur,null,1),encoding:'utf-8'});tree.push({path:'photos.json',mode:'100644',type:'blob',sha:mb.sha});const nt=await post('/git/trees',{base_tree:pc.tree.sha,tree});const nc=await post('/git/commits',{message,tree:nt.sha,parents:[parent]});await post('/git/refs/heads/'+br.split('/').map(enc).join('/'),{sha:nc.sha,force:false},'PATCH')}
+function uploadTime(p){return Number(p.uploaded_t)||Number(p.t)||0}function newestFirst(a,b){return uploadTime(b)-uploadTime(a)}
+function pathOK(p){return typeof p==='string'&&/^photos\/[\w.-]+\/.+\.(jpe?g|png|webp|avif|gif)$/i.test(p)&&!p.split('/').some(x=>x==='..'||x==='.')}
+function imageSrc(p){return p.split('/').map(enc).join('/')}
+function nameOf(p){return p.src.split('/').pop()||p.src}
+function gameName(id){return games.find(g=>g.id===id)?.name||labels[id]||id}
+function view(){const ok=!!(TOK&&validRepo(REPO));$('setup').hidden=ok;$('post').hidden=!ok;$('nav').hidden=!ok;$('out').hidden=!ok;$('outMobile').hidden=!ok;$('repoDot').classList.toggle('ready',ok);$('repoName').textContent=ok?REPO:'Not connected';$('repo').value=REPO||'shifty49/shifty49.github.io';if(ok){tab(viewMode);renderQueue();renderGames()}}
+function sync(){const lock=busy||loading;['t1','t2','out','outMobile','refresh','filter','sort','search'].forEach(id=>$(id).disabled=lock);$('files').disabled=busy;$('cmp').disabled=busy;$('clearQueue').disabled=busy||!queue.length;$('go').disabled=busy||!queue.length||!gsel;$('games').querySelectorAll('button').forEach(b=>b.disabled=busy);$('prev').querySelectorAll('button').forEach(b=>b.disabled=busy);$('mg').querySelectorAll('button').forEach(b=>b.disabled=lock);$('selectVisible').disabled=lock||!visible.length;$('clearSelection').disabled=lock||!selected.size;$('del').disabled=lock||!selected.size}
+$('conn').onclick=async()=>{const t=$('tok').value.trim(),r=$('repo').value.trim();if(!validRepo(r))return say('cst','Enter a repository as username/repository.','error');if(!t)return say('cst','Paste your GitHub token.','error');$('conn').disabled=true;TOK=t;REPO=r;say('cst','Checking repository…');try{await api('');ls('gh_tok',TOK);ls('gh_repo',REPO);$('tok').value='';say('cst','');view()}catch(e){TOK='';say('cst',nice(e),'error')}finally{$('conn').disabled=false}};
+function signOut(){if(busy||loading)return;try{ls('gh_tok',null)}catch(e){return alert(nice(e))}++session;TOK='';photos=[];loaded=false;selected.clear();clearQueue();viewMode=1;view()}
+$('out').onclick=$('outMobile').onclick=signOut;
+function renderGames(){const box=$('games');box.replaceChildren();games.forEach(g=>{const b=document.createElement('button');b.type='button';b.className='pill'+(g.id===gsel?' on':'');b.textContent=g.name;b.setAttribute('aria-pressed',String(g.id===gsel));b.onclick=()=>{gsel=g.id;renderGames()};box.append(b)});sync()}
+function setGames(s){if(!Array.isArray(s.games))throw new Error('Invalid site configuration.');games=s.games.filter(g=>g&&typeof g.name==='string'&&/^[\w-]+$/.test(g.id));if(!games.some(g=>g.id===gsel))gsel=games[0]?.id||'';const f=$('filter'),old=f.value;f.replaceChildren(new Option('All collections',''));games.forEach(g=>f.add(new Option(g.name,g.id)));if(games.some(g=>g.id===old))f.value=old;renderGames()}
+fetch('site.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Could not load site.json');return r.json()}).then(setGames).catch(e=>say('st',nice(e),'error'));
+function fmt(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB'}
+function renderQueue(){const box=$('prev');box.replaceChildren();queue.forEach((q,i)=>{const d=document.createElement('div'),im=document.createElement('img'),b=document.createElement('button'),txt=document.createElement('span');d.className='queued';im.src=q.url;im.alt='';b.className='remove';b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove '+q.file.name);b.onclick=()=>{if(busy)return;URL.revokeObjectURL(q.url);queue.splice(i,1);renderQueue()};txt.className='name';txt.textContent=q.file.name;txt.title=q.file.name;d.append(im,b,txt);box.append(d)});$('queueEmpty').hidden=!!queue.length;$('queueCount').textContent=queue.length+' photo'+(queue.length===1?'':'s');$('queueSize').textContent=queue.length?fmt(queue.reduce((s,q)=>s+q.file.size,0))+' · '+queue.length+' selected':'No files selected';$('goLabel').textContent=queue.length?'Publish '+queue.length+' photo'+(queue.length===1?'':'s'):'Publish photos';sync()}
+function clearQueue(){queue.forEach(q=>URL.revokeObjectURL(q.url));queue=[];renderQueue()}
+function add(files){if(busy)return;let skipped=0;Array.from(files).forEach(f=>{if(!/\.(jpe?g|png|webp|avif|gif)$/i.test(f.name)){skipped++;return}if(queue.some(q=>q.file.name===f.name&&q.file.size===f.size&&q.file.lastModified===f.lastModified))return;queue.push({file:f,url:URL.createObjectURL(f)})});renderQueue();say('st',skipped?skipped+' unsupported file(s) skipped.':'',skipped?'error':'')}
+$('files').onchange=function(){add(this.files);this.value=''};$('clearQueue').onclick=()=>{if(!busy)clearQueue()};const dz=$('drop');dz.ondragover=e=>{e.preventDefault();if(!busy)dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');add(e.dataTransfer.files)};
+function b64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=()=>rej(new Error('Could not read photo.'));r.readAsDataURL(blob)})}
+async function prep(f,i,resize){const base=Date.now().toString(36)+'-'+i+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36)+'-'+f.name.replace(/[^\w.\-]+/g,'-');if(!resize||!/^image\/(png|jpeg|webp)$/.test(f.type))return {blob:f,name:base};let b;try{b=await createImageBitmap(f);const s=Math.min(1,2560/Math.max(b.width,b.height));if(s===1&&f.size<1500000)return {blob:f,name:base};const c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*s));c.height=Math.max(1,Math.round(b.height*s));c.getContext('2d').drawImage(b,0,0,c.width,c.height);const bl=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));return bl?{blob:bl,name:base.replace(/\.[^.]+$/,'')+'.jpg'}:{blob:f,name:base}}catch(e){return {blob:f,name:base}}finally{if(b)b.close()}}
+$('go').onclick=async()=>{if(busy||!queue.length||!gsel)return;const files=queue.map(q=>q.file),game=gsel,resize=$('cmp').checked;busy=true;sync();$('upMeter').hidden=false;$('upFill').style.width='0%';try{say('st','Connecting to GitHub…');const {br,parent}=await branch();const cur=await manifest(parent),tree=[],added=[];for(let i=0;i<files.length;i++){say('st','Uploading '+(i+1)+' of '+files.length+'…');const p=await prep(files[i],i,resize),bl=await post('/git/blobs',{content:await b64(p.blob),encoding:'base64'}),path='photos/'+game+'/'+p.name;tree.push({path,mode:'100644',type:'blob',sha:bl.sha});added.push({game,src:path});$('upFill').style.width=(90*(i+1)/files.length)+'%'}const now=cur.photos.reduce((latest,p)=>Math.max(latest,uploadTime(p)+.001),Date.now()/1000);added.forEach(p=>{p.t=now;p.uploaded_t=now});cur.photos=added.concat(cur.photos).sort(newestFirst);say('st','Publishing photo list…');await commit(br,parent,tree,cur,'New post: '+files.length+' photo(s)');photos=cur.photos;loaded=true;clearQueue();$('upFill').style.width='100%';say('st','Published! Your site will update after deployment.','success')}catch(e){say('st',nice(e),'error')}finally{busy=false;sync()}};
+function tab(n){if(busy||loading)return;viewMode=n;$('v1').hidden=n!==1;$('v2').hidden=n!==2;['t1','t2'].forEach((id,i)=>{$(id).classList.toggle('on',n===i+1);$(id).setAttribute('aria-pressed',String(n===i+1))});window.scrollTo(0,0);if(n===2){renderLibrary();loadManage()}}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+function updateSelection(){const shown=visible.filter(p=>selected.has(p.src)).length;$('selectedCount').textContent=selected.size+' selected';$('visibleCount').textContent=visible.length+' shown'+(selected.size>shown?' · '+(selected.size-shown)+' selected outside filter':'');$('deleteLabel').textContent=selected.size?'Delete '+selected.size:'Delete';$('selectVisible').textContent=visible.length&&shown===visible.length?'Deselect visible':'Select visible';sync()}
+function renderLibrary(){const f=$('filter').value,q=$('search').value.trim().toLowerCase();visible=photos.filter(p=>p&&pathOK(p.src)&&(!f||p.game===f)&&(!q||nameOf(p).toLowerCase().includes(q))).sort($('sort').value==='old'?(a,b)=>newestFirst(b,a):newestFirst);const box=$('mg');box.replaceChildren();const frag=document.createDocumentFragment();visible.forEach(p=>{const d=document.createElement('article'),b=document.createElement('button'),im=document.createElement('img'),tick=document.createElement('span'),z=document.createElement('button'),c=document.createElement('div'),nm=document.createElement('strong'),cat=document.createElement('span');d.className='photo'+(selected.has(p.src)?' selected':'');b.type='button';b.className='pick';b.setAttribute('aria-label','Select '+nameOf(p));b.setAttribute('aria-pressed',String(selected.has(p.src)));im.src=imageSrc(p.src);im.alt='';im.loading='lazy';im.decoding='async';im.onerror=()=>b.classList.add('missing');tick.className='tick';tick.textContent='✓';b.append(im,tick);b.onclick=()=>{if(busy||loading)return;if(selected.has(p.src))selected.delete(p.src);else selected.add(p.src);d.classList.toggle('selected',selected.has(p.src));b.setAttribute('aria-pressed',String(selected.has(p.src)));updateSelection()};z.type='button';z.className='zoom';z.setAttribute('aria-label','Preview '+nameOf(p));z.append(icon('eye'));z.onclick=()=>{$('previewName').textContent=nameOf(p);$('previewImage').src=imageSrc(p.src);$('previewDialog').showModal()};c.className='caption';nm.textContent=nameOf(p);nm.title=nameOf(p);cat.textContent=gameName(p.game);c.append(nm,cat);d.append(b,z,c);frag.append(d)});box.append(frag);$('librarySummary').textContent=loaded?photos.filter(p=>pathOK(p.src)).length+' photographs in your archive.':'Manage your published photographs.';$('libraryEmpty').hidden=!loaded||!!visible.length||loading;updateSelection()}
+$('closePreview').onclick=()=>$('previewDialog').close();$('previewDialog').addEventListener('click',e=>{if(e.target===$('previewDialog'))$('previewDialog').close()});$('previewDialog').addEventListener('close',()=>$('previewImage').removeAttribute('src'));
+['filter','sort'].forEach(id=>$(id).onchange=renderLibrary);$('search').oninput=renderLibrary;$('clearSelection').onclick=()=>{selected.clear();renderLibrary()};$('selectVisible').onclick=()=>{const all=visible.every(p=>selected.has(p.src));visible.forEach(p=>all?selected.delete(p.src):selected.add(p.src));renderLibrary()};
+async function loadManage(){if(busy||loading||!TOK)return;const ticket=session;loading=true;sync();say('ds','Loading latest photo list…');try{const {parent}=await branch(),cur=await manifest(parent);if(ticket!==session)return;photos=cur.photos.sort(newestFirst);loaded=true;const existing=new Set(photos.map(p=>p.src));selected=new Set([...selected].filter(p=>existing.has(p)));say('ds','');}catch(e){say('ds',nice(e),'error')}finally{loading=false;renderLibrary()}}
+$('refresh').onclick=loadManage;
+$('del').onclick=async()=>{if(busy||loading||!selected.size)return;const rm=[...selected];if(!confirm('Permanently delete '+rm.length+' selected photo(s) from your website and repository? This includes any selected outside the current filter.'))return;busy=true;sync();try{say('ds','Deleting selected photos…');const {br,parent}=await branch(),cur=await manifest(parent),paths=new Set(cur.photos.map(p=>p.src));const actual=rm.filter(p=>paths.has(p)&&pathOK(p));if(actual.length){const remove=new Set(actual);cur.photos=cur.photos.filter(p=>!remove.has(p.src));await commit(br,parent,actual.map(path=>({path,mode:'100644',type:'blob',sha:null})),cur,'Delete '+actual.length+' photo(s)')}photos=cur.photos.sort(newestFirst);selected.clear();loaded=true;say('ds',actual.length?'Deleted '+actual.length+' photo(s). Your site will update after deployment.':'These photos were already removed.','success')}catch(e){say('ds',nice(e),'error')}finally{busy=false;renderLibrary()}};
+view();renderQueue();
 </script>
-</body>
-</html>
+</body></html>
