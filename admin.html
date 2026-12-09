@@ -137,12 +137,13 @@ var p=await prep(files[i],i),data=await b64(p.blob);
 var bl=await post("/git/blobs",{content:data,encoding:"base64"});
 var path="photos/"+gsel+"/"+p.name;
 tree.push({path:path,mode:"100644",type:"blob",sha:bl.sha});
-added.push({game:gsel,src:path,t:now});
+var fileDate=Math.floor(files[i].lastModified/1000)||now;
+ added.push({game:gsel,src:path,t:fileDate,file_t:fileDate,uploaded_t:now});
 }
 say("st","Posting…");
 var cur={photos:[]};
 try{var rr=await api("/contents/photos.json?ref="+br,{headers:{"Accept":"application/vnd.github.raw+json"}});cur=JSON.parse(await rr.text())}catch(e){}
-cur.photos=added.concat(cur.photos||[]);
+cur.photos=added.concat(cur.photos||[]).sort(function(a,b){return (Number(b.t)||0)-(Number(a.t)||0)});
 var mb=await post("/git/blobs",{content:JSON.stringify(cur,null,1),encoding:"utf-8"});
 tree.push({path:"photos.json",mode:"100644",type:"blob",sha:mb.sha});
 var nt=await post("/git/trees",{base_tree:pc.tree.sha,tree:tree});
