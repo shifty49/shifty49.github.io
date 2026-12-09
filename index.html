@@ -18,11 +18,11 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);
 .back{color:var(--muted);text-decoration:none;font-size:.85rem;display:inline-block;margin:7vh 0 18px}
 .back:hover{color:var(--accent)}
 .grid{--columns:4;--gap:14px;position:relative;width:100%}
-@media(max-width:897px){.grid{--columns:2}}
-@media(max-width:593px){.grid{--columns:1}}
+@media(max-width:897px){.grid{--columns:3}}
+@media(max-width:593px){.grid{--columns:2;--gap:8px}}
 .tile{position:absolute;margin:0;min-width:0;cursor:pointer;overflow:hidden;border-radius:4px;background:var(--line)}
-.tile img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s}
-.tile:hover img{transform:scale(1.04)}
+.tile img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.tile:hover img{opacity:.92}
 .pager{display:flex;justify-content:space-between;margin-top:6vh;padding-top:20px;border-top:1px solid var(--line)}
 .pager a{color:var(--fg);text-decoration:none}.pager a:hover{color:var(--accent)}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
@@ -38,31 +38,49 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);
 <script>
 var app=document.getElementById("app"),lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
 var site={games:[]},photos=[],L=[],idx=0,layoutFrame=0;
-// Keep the sorted list intact. Place each next photo in the shortest column.
+// Justified rows, in original sorted order, with no incomplete final row.
 var photoRatios=new Map();
 function layoutGrid(){
  layoutFrame=0;
  var g=app.querySelector(".grid");if(!g)return;
  var style=getComputedStyle(g),cols=Number(style.getPropertyValue("--columns"))||4;
  var gap=parseFloat(style.getPropertyValue("--gap"))||14;
- var width=g.getBoundingClientRect().width;
- if(!width)return;
- var w=(width-gap*(cols-1))/cols;
- var heights=Array(cols).fill(0);
- g.querySelectorAll(".tile").forEach(function(tile){
+ var width=g.getBoundingClientRect().width;if(!width)return;
+ var tiles=Array.from(g.querySelectorAll(".tile")),n=tiles.length;
+ if(!n){g.style.height="0px";return}
+ var ratios=tiles.map(function(tile){
   var img=tile.querySelector("img"),key=img.getAttribute("src");
-  if(img.naturalWidth&&img.naturalHeight)photoRatios.set(key,img.naturalHeight/img.naturalWidth);
+  if(img.naturalWidth&&img.naturalHeight)photoRatios.set(key,img.naturalWidth/img.naturalHeight);
   var hint=key.match(/[_-](\d{3,5})x(\d{3,5})(?=\.|[_-])/i);
-  var ratio=photoRatios.get(key)||(hint?Number(hint[2])/Number(hint[1]):0.75);
-  var h=w*ratio,col=0;
-  for(var j=1;j<cols;j++)if(heights[j]<heights[col]-0.01)col=j;
-  tile.style.width=w+"px";
-  tile.style.height=h+"px";
-  tile.style.left=col*(w+gap)+"px";
-  tile.style.top=heights[col]+"px";
-  heights[col]+=h+gap;
+  return photoRatios.get(key)||(hint?Number(hint[1])/Number(hint[2]):1.5);
  });
- g.style.height=Math.max(0,Math.max.apply(null,heights)-gap)+"px";
+ var target=(width-gap*(cols-1))/(cols*1.45);
+ var maxCount=cols+2,minCount=cols===2?1:2;
+ var cost=Array(n+1).fill(Infinity),next=Array(n+1).fill(0);cost[n]=0;
+ for(var i=n-1;i>=0;i--){
+  var sum=0;
+  for(var k=1;k<=maxCount&&i+k<=n;k++){
+   sum+=ratios[i+k-1];
+   if(k<minCount&&n>1)continue;
+   var h=(width-gap*(k-1))/sum;
+   var score=Math.pow(Math.log(h/target),2)+0.035*Math.pow(k-cols,2);
+   if(score+cost[i+k]<cost[i]){cost[i]=score+cost[i+k];next[i]=k}
+  }
+ }
+ var y=0;
+ for(var i=0;i<n;){
+  var k=next[i]||1,sum=ratios.slice(i,i+k).reduce(function(a,b){return a+b},0);
+  var h=(width-gap*(k-1))/sum,x=0;
+  if(n===1){h=Math.min(h,window.innerHeight*0.78);x=(width-h*sum)/2}
+  for(var j=0;j<k;j++){
+   var tile=tiles[i+j],w=h*ratios[i+j];
+   tile.style.width=w+"px";tile.style.height=h+"px";
+   tile.style.left=x+"px";tile.style.top=y+"px";
+   x+=w+gap;
+  }
+  y+=h+gap;i+=k;
+ }
+ g.style.height=Math.max(0,y-gap)+"px";
 }
 function scheduleLayout(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layoutGrid)}
 app.addEventListener("load",scheduleLayout,true);
