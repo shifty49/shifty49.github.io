@@ -98,6 +98,9 @@ a:focus-visible,button:focus-visible,.tile:focus-visible,.shot:focus-visible{out
 .slide-buttons button:hover{background:#151e2b;color:white}.slide-buttons button:disabled{opacity:.3;cursor:default}
 .slide-buttons svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .recent-content{padding-top:24px}.category-content{padding-top:26px}
+.more-photos{display:flex;justify-content:flex-end;margin-top:16px}.more-photos a{font-size:13px;letter-spacing:.025em;color:var(--muted);text-decoration:none;padding:5px 2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}.more-photos a:hover{color:var(--fg);border-bottom-color:var(--accent)}
+.rail nav a{min-height:60px;padding-block:12px}
+@media(max-height:650px){.rail{padding-top:22px}.brand{margin-bottom:24px}.rail nav a{min-height:48px;padding-block:8px}}
 @media(max-width:760px){.topbar{justify-content:space-between}.slide-stage{height:clamp(210px,48vh,480px)}.slide-card{left:7%;width:86%;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}.slide-card .full-image{left:4%;width:92%}.slide-card[data-role="left"]{transform:translateX(-24%) scale(.79)}.slide-card[data-role="right"]{transform:translateX(24%) scale(.79)}.slide-controls{gap:10px;margin-inline:0}.recent-content,.category-content{padding-top:16px}}
 @media(prefers-reduced-motion:reduce){.slide-card,.slide-card img,.slide-buttons button{transition:none!important}}
 </style>
@@ -201,11 +204,11 @@ if(typeof ResizeObserver!=="undefined"){
 function uploadTime(p){return Number(p.uploaded_t)||Number(p.t)||0}
 function newestFirst(a,b){return uploadTime(b)-uploadTime(a)}
 function getJSON(p){return fetch(p+"?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-var labels={home:'ホーム','real-life':'リアル',vrchat:'','ace-combat':'エースコンバット','other-games':'他のゲーム'};
+var labels={home:'ホーム','all':'写真全部','real-life':'リアル',vrchat:'','ace-combat':'エースコンバット','other-games':'他のゲーム'};
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function jp(g){return Object.prototype.hasOwnProperty.call(labels,g.id)?labels[g.id]:''}
 function navLink(g){var j=jp(g);return '<a href="#'+esc(g.id)+'" data-route="'+esc(g.id)+'"><span><span class="nav-en">'+esc(g.name)+'</span>'+(j?'<span class="nav-ja" lang="ja">'+esc(j)+'</span>':'')+'</span><span class="nav-arrow" aria-hidden="true">›</span></a>'}
-function navSetup(){var links=[{id:'home',name:'Home'}].concat(site.games).map(navLink).join('');document.getElementById('railNav').innerHTML=links;document.getElementById('overlayNav').innerHTML=links}
+function navSetup(){var links=[{id:'home',name:'Home'},{id:'all',name:'All Photos'}].concat(site.games).map(navLink).join('');document.getElementById('railNav').innerHTML=links;document.getElementById('overlayNav').innerHTML=links}
 var menu=document.getElementById('menuPanel'),menuToggle=document.getElementById('menuToggle');
 function setMenu(open){menu.classList.toggle('open',open);menu.inert=!open;menuToggle.setAttribute('aria-expanded',String(open));document.getElementById('menuIcon').textContent=open?'×':'☰';if(slideshow)slideshow.refresh()}
 menuToggle.onclick=function(){setMenu(!menu.classList.contains('open'))};
@@ -217,10 +220,11 @@ function footer(){return '<footer class="footer"><strong>ShiftyShutter</strong><
 function home(){
  var recent=photos.slice(0,12);
  var showcase=photos.length?'<section class="showcase" aria-label="Photo slideshow"><div class="slide-stage"></div><div class="slide-controls"><div class="slide-progress" aria-hidden="true"><span class="slide-progress-fill"></span></div><div class="slide-buttons"><button type="button" class="slide-prev" aria-label="Previous photograph" title="Previous" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="slide-toggle" aria-label="Pause slideshow" title="Pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="slide-next" aria-label="Next photograph" title="Next" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div></section>':'';
- app.innerHTML=showcase+'<section class="content recent-content" id="recent" aria-label="Latest photographs">'+grid(recent)+'</section>'+footer();
+ app.innerHTML=showcase+'<section class="content recent-content" id="recent" aria-label="Latest photographs">'+grid(recent)+'<div class="more-photos"><a href="#all" aria-label="And more: view all photos">and more :D</a></div></section>'+footer();
  initSlideshow();
 }
 function game(g){var i=site.games.indexOf(g),n=site.games.length,p=site.games[(i+n-1)%n],x=site.games[(i+1)%n],j=jp(g);app.innerHTML='<header class="category-head"><div class="crumb"><a href="#home">HOME</a> / '+esc(g.name)+'</div><h1>'+esc(g.name)+'</h1>'+(j?'<p lang="ja">'+esc(j)+'</p>':'')+'</header><section class="content category-content">'+grid(photos.filter(function(q){return q.game===g.id}))+'<div class="pager"><a href="#'+esc(p.id)+'">← '+esc(p.name)+'</a><a href="#'+esc(x.id)+'">'+esc(x.name)+' →</a></div></section>'+footer()}
+function allPhotos(){app.innerHTML='<header class="category-head"><div class="crumb"><a href="#home">HOME</a> / All Photos</div><h1>All Photos</h1><p lang="ja">写真全部</p></header><section class="content category-content" aria-label="All photographs">'+grid(photos)+'</section>'+footer()}
 // Shuffle a separate copy: the gallery below always remains newest-first.
 var slideshow=null;
 function stopSlideshow(){if(slideshow){slideshow.destroy();slideshow=null}}
@@ -285,7 +289,7 @@ function initSlideshow(){
  slideshow={refresh:refresh,destroy:function(){dead=true;++sequence;halt();removals.forEach(clearTimeout);removals.clear();cache.clear();if(observer)observer.disconnect();document.removeEventListener('visibilitychange',visibility);if(motion.removeEventListener)motion.removeEventListener('change',motionChanged)}};
  display(0,1);
 }
-function renderRoute(){stopSlideshow();var r=(location.hash||'#home').slice(1),g=site.games.find(function(x){return x.id===r});if(g)game(g);else home();activeNav(g?g.id:'home');setMenu(false);if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutGrid();window.scrollTo(0,0);rendered=true}
+function renderRoute(){stopSlideshow();var r=(location.hash||'#home').slice(1),g=site.games.find(function(x){return x.id===r});if(r==='all')allPhotos();else if(g)game(g);else home();activeNav(r==='all'?'all':g?g.id:'home');setMenu(false);if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutGrid();window.scrollTo(0,0);rendered=true}
 async function route(){
  var sequence=++routeSequence;
  var currentOpacity=Number(getComputedStyle(app).opacity);
