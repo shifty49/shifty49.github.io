@@ -21,15 +21,24 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);
 @media(max-width:897px){.grid{--columns:3}}
 @media(max-width:593px){.grid{--columns:2;--gap:8px}}
 .tile{position:absolute;margin:0;min-width:0;cursor:pointer;overflow:hidden;border-radius:4px;background:var(--line)}
-.tile img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.tile img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .22s ease}
 .tile:hover img{opacity:.92}
 .pager{display:flex;justify-content:space-between;margin-top:6vh;padding-top:20px;border-top:1px solid var(--line)}
 .pager a{color:var(--fg);text-decoration:none}.pager a:hover{color:var(--accent)}
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
-#lb.open{display:flex}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;z-index:20;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility 0s linear .24s}
+#lb.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .24s ease,visibility 0s}
+#lbimg{transition:opacity .18s ease}
+#lbimg.changing{opacity:0}
 #lbimg{max-width:94vw;max-height:92vh;border-radius:3px}
 #lb button{position:absolute;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;padding:16px}
 #lbx{top:0;right:10px}#lbp{left:6px;top:50%}#lbn{right:6px;top:50%}
+/* Soft interactions; route motion is handled by JavaScript to keep hash navigation intact. */
+.cols a,.back,.pager a{transition:color .2s ease}
+#lb button{transition:opacity .18s ease}
+#lb button:hover{opacity:.7}
+@media(prefers-reduced-motion:reduce){
+ .tile img,.cols a,.back,.pager a,#lb,#lb.open,#lbimg,#lb button{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -38,6 +47,9 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.3rem,7vw,4.6rem);
 <script>
 var app=document.getElementById("app"),lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
 var site={games:[]},photos=[],L=[],idx=0,layoutFrame=0;
+var motion=window.matchMedia('(prefers-reduced-motion: reduce)'),routeAnimation=null,routeSequence=0,rendered=false;
+var imageSequence=0;
+function canAnimate(){return !motion.matches&&typeof app.animate==='function'}
 // Justified rows, in original sorted order, with no incomplete final row.
 var photoRatios=new Map();
 function layoutGrid(){
@@ -101,18 +113,54 @@ function game(g){
 var i=site.games.indexOf(g),n=site.games.length,p=site.games[(i+n-1)%n],x=site.games[(i+1)%n];
 app.innerHTML='<a class="back" href="#home">← Home</a><h1>'+g.name+'</h1>'+grid(photos.filter(function(q){return q.game===g.id}))+
 '<div class="pager"><a href="#'+p.id+'">← '+p.name+'</a><a href="#'+x.id+'">'+x.name+' →</a></div>'}
-function route(){
+function renderRoute(){
 var r=(location.hash||"#home").slice(1),g=site.games.filter(function(x){return x.id===r})[0];
-if(g)game(g);else home();if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutGrid();window.scrollTo(0,0)}
-function show(){lbimg.src=encodeURI(L[idx].src)}
+if(g)game(g);else home();if(layoutFrame)cancelAnimationFrame(layoutFrame);layoutGrid();window.scrollTo(0,0);rendered=true}
+async function route(){
+ var sequence=++routeSequence;
+ if(routeAnimation){routeAnimation.cancel();routeAnimation=null}
+ if(rendered&&canAnimate()){
+  routeAnimation=app.animate([{opacity:1},{opacity:0}],{duration:110,easing:'ease-in',fill:'forwards'});
+  try{await routeAnimation.finished}catch(e){}
+  if(sequence!==routeSequence)return;
+  routeAnimation.cancel();routeAnimation=null;
+ }
+ if(sequence!==routeSequence)return;
+ renderRoute();
+ if(canAnimate()){
+  var a=app.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.25,1)'});
+  routeAnimation=a;
+  a.finished.then(function(){if(routeAnimation===a)routeAnimation=null},function(){});
+ }
+}
+function show(){
+ if(!L.length)return;
+ var src=encodeURI(L[idx].src),sequence=++imageSequence;
+ if(!canAnimate()||!lb.classList.contains('open')){
+  lbimg.classList.remove('changing');lbimg.src=src;return;
+ }
+ // Preload before fading so a slow image does not leave the viewer blank.
+ var next=new Image();
+ next.onload=function(){
+  if(sequence!==imageSequence)return;
+  lbimg.classList.add('changing');
+  setTimeout(function(){
+   if(sequence!==imageSequence)return;
+   lbimg.src=src;lbimg.classList.remove('changing');
+  },motion.matches?0:180);
+ };
+ next.onerror=function(){if(sequence===imageSequence){lbimg.classList.remove('changing');lbimg.src=src}};
+ next.src=src;
+}
+function closeViewer(){++imageSequence;lb.classList.remove('open');lbimg.classList.remove('changing')}
 function step(d){idx=(idx+d+L.length)%L.length;show()}
 app.onclick=function(e){var t=e.target.closest(".tile");if(!t)return;idx=+t.dataset.i;show();lb.classList.add("open")};
-lb.onclick=function(e){if(e.target===lb)lb.classList.remove("open")};
-document.getElementById("lbx").onclick=function(){lb.classList.remove("open")};
+lb.onclick=function(e){if(e.target===lb)closeViewer()};
+document.getElementById("lbx").onclick=function(){closeViewer()};
 document.getElementById("lbp").onclick=function(e){e.stopPropagation();step(-1)};
 document.getElementById("lbn").onclick=function(e){e.stopPropagation();step(1)};
-document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
-window.addEventListener("hashchange",function(){lb.classList.remove("open");route()});
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+window.addEventListener("hashchange",function(){closeViewer();route()});
 Promise.all([getJSON("site.json"),getJSON("photos.json")]).then(function(a){site=a[0];photos=(a[1].photos||[]).slice().sort(newestFirst);document.title=site.title;route()})
 .catch(function(){app.textContent="Could not load site.json or photos.json"});
 </script>
