@@ -83,7 +83,7 @@ button:disabled{opacity:.4;cursor:default}
 var $=function(i){return document.getElementById(i)};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
 function inferRepo(){var m=location.hostname.match(/^(.+)\.github\.io$/);if(!m)return"";var p=location.pathname.split("/")[1];return m[1]+"/"+(p&&!/\./.test(p)?p:m[1]+".github.io")}
-var TOK=ls("gh_tok"),REPO=ls("gh_repo")||inferRepo(),sel=[],gsel="recent";
+var TOK=ls("gh_tok"),REPO=ls("gh_repo")||inferRepo(),sel=[],gsel="";
 function say(id,t,err){$(id).textContent=t;$(id).style.color=err?"#ff7a7a":""}
 function nice(e){var m=e.message||"";
 if(/^401/.test(m))return"The key was not accepted. Make sure you copied all of it.";
@@ -123,6 +123,7 @@ return new Promise(function(res){c.toBlob(function(bl){res({blob:bl,name:base.re
 }).catch(function(){return{blob:f,name:base}})}
 $("go").onclick=async function(){
 var files=sel.slice();if(!files.length)return;
+if(!gsel)return say("st","Choose an upload game first.",1);
 $("go").disabled=true;
 try{
 say("st","Connecting…");
@@ -150,8 +151,8 @@ await post("/git/refs/heads/"+br,{sha:nc.sha},"PATCH");
 sel=[];draw();
 say("st","Posted! It shows on your site in about a minute.");
 }catch(e){say("st",nice(e),1);$("go").disabled=false}};
-function pills(games){var w=$("games");w.innerHTML="";[{id:"recent",name:"Home only"}].concat(games).forEach(function(g){var b=document.createElement("button");b.textContent=g.name;b.className=g.id===gsel?"on":"";b.onclick=function(){gsel=g.id;pills(games)};w.appendChild(b)})}
-fetch("site.json?v="+Date.now()).then(function(r){return r.json()}).then(function(s){pills(s.games)}).catch(function(){pills([])});
+function pills(games){var w=$("games");w.innerHTML="";games.forEach(function(g){var b=document.createElement("button");b.textContent=g.name;b.className=g.id===gsel?"on":"";b.onclick=function(){gsel=g.id;pills(games)};w.appendChild(b)})}
+fetch("site.json?v="+Date.now()).then(function(r){return r.json()}).then(function(s){gsel=s.games[0]?s.games[0].id:"";pills(s.games)}).catch(function(){pills([])});
 var mp=[],msel={};
 function upd(){var n=Object.keys(msel).length;$("del").disabled=!n;$("del").textContent=n?"Delete "+n+(n>1?" photos":" photo"):"Delete"}
 function drawM(){var g=$("mg");g.innerHTML="";
