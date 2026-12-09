@@ -58,6 +58,9 @@ document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"
 window.addEventListener("hashchange",function(){lb.classList.remove("open");route()});
 Promise.all([getJSON("site.json"),getJSON("photos.json")]).then(function(a){site=a[0];photos=a[1].photos||[];document.title=site.title;route()})
 .catch(function(){app.textContent="Could not load site.json or photos.json"});
+try{if(localStorage.getItem("gh_tok")){var pl=document.createElement("a");pl.href="admin.html";pl.textContent="+";pl.title="New post";
+pl.style.cssText="position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.7rem;text-decoration:none;z-index:5";
+document.body.appendChild(pl)}}catch(e){}
 </script>
 </body>
 </html>
